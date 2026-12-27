@@ -60,6 +60,105 @@ footer{color:#a997ae;font:12px Arial,sans-serif;margin-top:35px}
 .confetti{position:fixed;top:-20px;z-index:40;pointer-events:none;animation:confettiFall linear forwards}
 @keyframes confettiFall{to{transform:translateY(110vh) rotate(900deg);opacity:0}}
 
+
+/* PREMIUM BLACK GOLD PURPLE THEME */
+:root{
+ --gold:#ffd36a;
+ --pink:#ff6fba;
+ --ink:#090611;
+}
+body{
+ background:
+ radial-gradient(ellipse at 50% 0%,#49205d 0%,transparent 42%),
+ radial-gradient(ellipse at 90% 55%,#301044 0%,transparent 40%),
+ linear-gradient(145deg,#08050e,#130b20 55%,#090611);
+}
+main{max-width:1200px;padding-top:34px}
+h1.hero{
+ font-size:clamp(42px,9vw,92px);
+ text-shadow:0 0 20px #ffb52b88,0 0 55px #bd38ff55;
+}
+h1.hero span{
+ background:linear-gradient(120deg,#fff2a6,#ffbd35,#ff70bd);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+.subtitle{max-width:700px}
+.panel,.frame{
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+ border:1px solid #d7a7ff45;
+ box-shadow:0 12px 40px #0008,inset 0 1px #ffffff15;
+ backdrop-filter:blur(15px);
+}
+.panel{
+ border-radius:22px;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.panel:hover{
+ transform:translateY(-3px);
+ border-color:#ffd36a99;
+ box-shadow:0 15px 42px #a32cff20;
+}
+.frame{
+ border-color:#ffd36a99;
+ box-shadow:0 0 25px #ffb52b20,0 20px 65px #0009;
+}
+button,.file-label{
+ transition:transform .2s,box-shadow .2s,background .2s;
+}
+button:hover,.file-label:hover{
+ transform:translateY(-2px);
+ box-shadow:0 0 18px #ffbd3550;
+}
+.primary{
+ background:linear-gradient(110deg,#a51e73,#6825a5,#d58b25);
+ box-shadow:0 5px 20px #b52b8a40;
+}
+.demo-title{color:#ffdb79}
+.premium-year{
+ width:max-content;
+ max-width:100%;
+ margin:12px auto 20px;
+ padding:4px 25px;
+ font:bold clamp(40px,11vw,76px) Arial,sans-serif;
+ letter-spacing:8px;
+ color:#ffd36a;
+ text-shadow:0 0 10px #ffb52b,0 0 35px #e34bff;
+ animation:yearGlow 3s ease-in-out infinite alternate;
+}
+@keyframes yearGlow{
+ from{filter:drop-shadow(0 0 5px #ffbd35);transform:scale(1)}
+ to{filter:drop-shadow(0 0 18px #e44bff);transform:scale(1.035)}
+}
+.youtube-box{
+ margin-top:16px;
+ padding:15px;
+ border:1px solid #d68bff55;
+ border-radius:16px;
+ background:#09061199;
+}
+.youtube-box input{
+ min-width:0;width:100%;
+ padding:12px;border-radius:10px;
+ border:1px solid #ffffff40;
+ background:#ffffff10;color:white;
+ outline:none;margin:5px 0 10px;
+}
+.youtube-box input:focus{border-color:#ffd36a}
+.youtube-player{
+ width:100%;aspect-ratio:16/9;
+ border:0;border-radius:13px;
+ background:#05030a;
+ margin-top:12px;
+}
+.youtube-help{font:12px Arial,sans-serif;color:#cbb9d5;line-height:1.6}
+@media(max-width:600px){
+ main{padding:20px 12px 40px}
+ .panel{padding:15px}
+ .premium-year{letter-spacing:5px}
+}
+
 </style>
 </head>
 <body>
@@ -79,6 +178,7 @@ footer{color:#a997ae;font:12px Arial,sans-serif;margin-top:35px}
   <div class="eyebrow">A SPECIAL MOMENT • 2027</div>
   <h1 class="hero">Happy New <span>Year</span></h1>
   <p class="subtitle">A new year, a new chapter, and beautiful memories.</p>
+  <div class="premium-year">✦ 2027 ✦</div>
 
   <section class="frame">
     <div class="photo-wrap">
@@ -116,6 +216,26 @@ footer{color:#a997ae;font:12px Arial,sans-serif;margin-top:35px}
     <label for="volume" style="font:12px Arial,sans-serif;color:#d8c9da">Volume</label>
     <input id="volume" type="range" min="0" max="1" step="0.01" value="0.65">
     <audio id="audio" loop></audio>
+
+    <div class="youtube-box">
+      <div class="demo-title">▶ YOUTUBE MUSIC SEARCH</div>
+      <p class="youtube-help">Search any song on YouTube. Open a result, copy its video link and paste it below to play it here.</p>
+      <input id="youtubeSearch" type="search" placeholder="Search song or artist name...">
+      <button type="button" class="primary" id="youtubeSearchButton">🔎 Search Songs on YouTube</button>
+
+      <p class="youtube-help" style="margin-top:15px">Paste a YouTube video link:</p>
+      <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+      <div class="demo-actions">
+        <button type="button" class="primary" id="youtubeLoad">▶ Play YouTube Song</button>
+        <button type="button" id="youtubeClear">✕ Clear</button>
+      </div>
+      <div id="youtubeStatus" class="youtube-help" style="margin-top:10px">No YouTube song loaded.</div>
+      <iframe id="youtubePlayer" class="youtube-player" title="YouTube Music Player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen style="display:none"></iframe>
+    </div>
+
   </section>
 
   
@@ -453,6 +573,59 @@ function confettiBurst(){
   }
 }
 document.getElementById("confettiButton").addEventListener("click",confettiBurst);
+
+
+// YOUTUBE MUSIC SEARCH - No API key required
+const youtubeSearch=document.getElementById("youtubeSearch");
+const youtubeUrl=document.getElementById("youtubeUrl");
+const youtubePlayer=document.getElementById("youtubePlayer");
+const youtubeStatus=document.getElementById("youtubeStatus");
+
+document.getElementById("youtubeSearchButton").addEventListener("click",()=>{
+  const q=youtubeSearch.value.trim();
+  if(!q){
+    youtubeStatus.textContent="Please enter a song or artist name first.";
+    return;
+  }
+  const searchUrl="https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+  window.open(searchUrl,"_blank","noopener");
+  youtubeStatus.textContent="YouTube search opened. Copy a video's link and paste it below.";
+});
+
+function getYouTubeId(value){
+  try{
+    const u=new URL(value.trim());
+    const host=u.hostname.toLowerCase().replace(/^www\./,"");
+    if(host==="youtu.be"){
+      return u.pathname.split("/").filter(Boolean)[0]||null;
+    }
+    if(host==="youtube.com"||host==="m.youtube.com"||host==="music.youtube.com"){
+      if(u.pathname==="/watch")return u.searchParams.get("v");
+      const parts=u.pathname.split("/").filter(Boolean);
+      if(["embed","shorts","live"].includes(parts[0]))return parts[1]||null;
+    }
+  }catch(e){}
+  return null;
+}
+
+document.getElementById("youtubeLoad").addEventListener("click",()=>{
+  const link=youtubeUrl.value.trim();
+  const id=getYouTubeId(link);
+  if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){
+    youtubeStatus.textContent="Invalid YouTube video link. Please paste a normal video link.";
+    return;
+  }
+  youtubePlayer.src="https://www.youtube-nocookie.com/embed/"+id+"?playsinline=1&rel=0";
+  youtubePlayer.style.display="block";
+  youtubeStatus.textContent="YouTube video loaded. Press Play inside the player.";
+});
+
+document.getElementById("youtubeClear").addEventListener("click",()=>{
+  youtubePlayer.src="about:blank";
+  youtubePlayer.style.display="none";
+  youtubeUrl.value="";
+  youtubeStatus.textContent="YouTube player cleared.";
+});
 
 </script>
 </body>
