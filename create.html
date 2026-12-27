@@ -272,15 +272,26 @@ $("generateLink").addEventListener("click",async()=>{
  try{await buildLink()}finally{$("generateLink").disabled=false}
 });
 $("copyLink").addEventListener("click",async()=>{
- const link=$("shareLink").value||await buildLink();if(!link)return;
- try{await navigator.clipboard.writeText(link);alert("Encrypted wish link copied!")}
- catch(e){$("shareLink").focus();$("shareLink").select();alert("Select and copy your link.")}
+ const link=await buildLink();
+ if(!link)return;
+ try{
+  await navigator.clipboard.writeText(link);
+  alert("Fresh encrypted wish link copied!");
+ }catch(e){
+  $("shareLink").focus();
+  $("shareLink").select();
+  alert("Select and copy your new link.");
+ }
 });
+
 $("whatsapp").addEventListener("click",async()=>{
- const link=$("shareLink").value||await buildLink();if(!link)return;
+ const link=await buildLink();
+ if(!link)return;
  const name=$("receiver").value.trim();
- const text="A private New Year 2027 surprise for you, "+name+"! ❤️ Open this link: "+link+"  Password will be sent separately.";
- window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+ const text="A private New Year 2027 surprise for you, "+name+
+  "! ❤️ Open this link: "+link+
+  " Password will be sent separately.";
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 });
 function loadPersonalLink(){
  const q=new URLSearchParams(location.search),name=q.get("to");
