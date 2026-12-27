@@ -147,6 +147,7 @@ body.theme-brother .card, body.theme-olderbrother .card {
  <div class="envelope" id="envelope"></div>
  <button id="begin">✨ Tap to Begin</button>
  <p id="musicHint">Your surprise is waiting.</p>
+ <p id="musicNote"></p>
 </section>
 
 <section class="card hidden" id="surprise">
@@ -323,7 +324,7 @@ function applyRelationshipTheme() {
   custom:(wishData.custom || "A SPECIAL WISH").toUpperCase()
  };
  $("relation").textContent = labels[type];
- $("musicNote").textContent = wishData.song ?
+ if ($("musicNote")) $("musicNote").textContent = wishData.song ?
   "🎵 Your special song is ready." : "💫 A special moment made just for you.";
 }
 
