@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b18">
+<title>New Year 2027 Surprise</title>
+<style>
+:root{--gold:#ffd36a;--pink:#ff6f9f;--ink:#100b18}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 15%,#39203e 0,#160f20 45%,#09070d 100%);color:#fff;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}
+button{border:1px solid #ffffff35;background:#ffffff12;color:white;padding:11px 16px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
+button:hover{background:#ffffff28}
+#lock{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:linear-gradient(135deg,#100b18ee,#34132dee),repeating-linear-gradient(90deg,#5b1830 0 12px,#2a1024 12px 24px)}
+.lock-card{width:min(90%,390px);padding:32px 24px;text-align:center;border:1px solid #ffffff35;border-radius:24px;background:#160d20dd;box-shadow:0 25px 80px #0009}
+.lock-card h1{color:var(--gold);letter-spacing:3px;margin:0 0 8px}
+.lock-card p{color:#ead9e8}
+#pin{width:190px;text-align:center;letter-spacing:12px;font-size:25px;padding:12px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff12;color:white;outline:none}
+#unlock{display:block;margin:18px auto 0;background:linear-gradient(90deg,#a52c63,#d88b38);border:0}
+#error{height:20px;color:#ff9ab2;font:14px Arial}
+main{max-width:900px;margin:auto;padding:28px 16px 50px;text-align:center}
+.eyebrow{letter-spacing:5px;color:var(--gold);font:700 12px Arial,sans-serif}
+h1.hero{font-size:clamp(38px,9vw,76px);line-height:1.02;margin:12px 0;color:#fff;text-shadow:0 0 24px #ffb6c855}
+h1.hero span{color:var(--gold)}
+.subtitle{color:#e8d8e8;font-size:18px;margin:0 auto 24px}
+.frame{position:relative;width:min(100%,650px);margin:25px auto 18px;padding:12px;border:1px solid #f8d99c88;border-radius:22px;background:linear-gradient(135deg,#fff2d722,#ffffff08);box-shadow:0 20px 65px #0009}
+.photo-wrap{height:clamp(260px,62vw,470px);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#3d2442,#17101e);display:grid;place-items:center}
+#photo{width:100%;height:100%;object-fit:contain;display:none}
+#empty{padding:25px;color:#ead9e8;line-height:1.7}
+.photo-caption{color:var(--gold);font-style:italic;margin:13px 0 0}
+.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:16px auto}
+.primary{background:linear-gradient(90deg,#a52c63,#bd7834);border:0}
+.panel{width:min(100%,650px);margin:20px auto;padding:18px;text-align:left;border:1px solid #ffffff2b;border-radius:18px;background:#ffffff0b}
+.panel h3{margin:0 0 12px;color:var(--gold);font:600 15px Arial,sans-serif;letter-spacing:1px}
+.file-label{display:inline-flex;align-items:center;gap:8px;border:1px dashed #ffffff70;border-radius:12px;padding:12px 14px;cursor:pointer;color:#fff;background:#ffffff0d;margin:4px 6px 4px 0}
+input[type=file]{display:none}
+input[type=range]{width:100%;accent-color:#f3bd62}
+.music-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#trackName{color:#e8d8e8;font:13px Arial,sans-serif;overflow-wrap:anywhere}
+.wish{max-width:650px;margin:28px auto 10px;font-size:clamp(19px,4vw,25px);line-height:1.55;color:#f8e9ef}
+footer{color:#a997ae;font:12px Arial,sans-serif;margin-top:35px}
+.spark{position:fixed;top:-15px;color:#ffd36a;pointer-events:none;animation:fall linear forwards;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.hidden{display:none!important}
+@media(max-width:480px){main{padding-top:22px}.panel{padding:14px}.controls button{padding:10px 13px}}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div class="lock-card">
+    <div style="font-size:42px">🎆</div>
+    <h1>NEW YEAR 2027</h1>
+    <p>A little surprise is waiting for you…</p>
+    <p style="font:12px Arial,sans-serif;letter-spacing:2px;color:#d8b9d0">ENTER YOUR SECRET PIN</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="PIN">
+    <button id="unlock" class="primary">UNLOCK SURPRISE ✨</button>
+    <div id="error"></div>
+  </div>
+</div>
+
+<main>
+  <div class="eyebrow">A SPECIAL MOMENT • 2027</div>
+  <h1 class="hero">Happy New <span>Year</span></h1>
+  <p class="subtitle">A new year, a new chapter, and beautiful memories.</p>
+
+  <section class="frame">
+    <div class="photo-wrap">
+      <img id="photo" alt="Your selected memory">
+      <div id="empty">📸<br><strong>Your photos go here</strong><br>Use “Choose Photos” below to add your memories.</div>
+    </div>
+    <div class="photo-caption" id="photoCaption">Every picture tells a beautiful story.</div>
+  </section>
+
+  <div class="controls">
+    <button id="prev">⟵ Previous</button>
+    <span id="counter" style="color:#f4d9a0;font:13px Arial,sans-serif">0 / 0</span>
+    <button id="next">Next ⟶</button>
+  </div>
+
+  <section class="panel">
+    <h3>📷 YOUR PHOTO GALLERY</h3>
+    <label class="file-label">＋ Choose Photos
+      <input id="photoFiles" type="file" accept="image/*" multiple>
+    </label>
+    <button id="removePhoto">Remove Current Photo</button>
+    <p style="color:#bcaebe;font:12px Arial,sans-serif;margin:10px 0 0">Select one or many photos from your phone. Use Previous / Next to change them manually.</p>
+  </section>
+
+  <section class="panel">
+    <h3>🎵 BACKGROUND MUSIC</h3>
+    <div class="music-row">
+      <label class="file-label">♪ Choose Music (MP3)
+        <input id="musicFile" type="file" accept="audio/*">
+      </label>
+      <button id="playMusic">▶ Play</button>
+      <button id="pauseMusic">Ⅱ Pause</button>
+    </div>
+    <div id="trackName" style="margin:10px 0">No music selected yet.</div>
+    <label for="volume" style="font:12px Arial,sans-serif;color:#d8c9da">Volume</label>
+    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.65">
+    <audio id="audio" loop></audio>
+  </section>
+
+  <p class="wish">May this year bring you endless happiness, peaceful days, unforgettable memories, and countless reasons to smile. ❤️</p>
+  <div style="color:var(--gold);font-size:22px">✦ ✧ ✦</div>
+  <footer>Made with ❤️ • New Year 2027 Surprise</footer>
+</main>
+
+<script>
+const PIN = "0617";
+const lock = document.getElementById("lock");
+const pin = document.getElementById("pin");
+const error = document.getElementById("error");
+function unlock(){
+  if(pin.value === PIN){
+    lock.classList.add("hidden");
+    startSparkles();
+  }else{
+    error.textContent = "Incorrect PIN. Try again.";
+    pin.value = "";
+    pin.focus();
+  }
+}
+document.getElementById("unlock").addEventListener("click",unlock);
+pin.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+
+let photos = [];
+let current = 0;
+let currentUrl = null;
+const photo = document.getElementById("photo");
+const empty = document.getElementById("empty");
+const counter = document.getElementById("counter");
+const photoFiles = document.getElementById("photoFiles");
+
+function showPhoto(){
+  if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
+  if(!photos.length){
+    photo.style.display="none";empty.style.display="block";
+    counter.textContent="0 / 0";
+    document.getElementById("photoCaption").textContent="Every picture tells a beautiful story.";
+    return;
+  }
+  current=(current+photos.length)%photos.length;
+  currentUrl=URL.createObjectURL(photos[current]);
+  photo.src=currentUrl;photo.style.display="block";empty.style.display="none";
+  counter.textContent=(current+1)+" / "+photos.length;
+  document.getElementById("photoCaption").textContent=photos[current].name.replace(/\.[^.]+$/,"");
+}
+photoFiles.addEventListener("change",e=>{
+  const added=Array.from(e.target.files||[]).filter(f=>f.type.startsWith("image/"));
+  photos=photos.concat(added);current=photos.length-added.length;showPhoto();photoFiles.value="";
+});
+document.getElementById("prev").addEventListener("click",()=>{if(photos.length){current--;showPhoto()}});
+document.getElementById("next").addEventListener("click",()=>{if(photos.length){current++;showPhoto()}});
+document.getElementById("removePhoto").addEventListener("click",()=>{
+  if(!photos.length)return;
+  photos.splice(current,1);if(current>=photos.length)current=0;showPhoto();
+});
+
+const audio=document.getElementById("audio");
+const musicFile=document.getElementById("musicFile");
+let musicUrl=null;
+musicFile.addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(musicUrl)URL.revokeObjectURL(musicUrl);
+  musicUrl=URL.createObjectURL(file);audio.src=musicUrl;audio.volume=Number(document.getElementById("volume").value);
+  document.getElementById("trackName").textContent="Selected: "+file.name;
+  audio.play().catch(()=>{document.getElementById("trackName").textContent="Selected: "+file.name+" — press Play to start."});
+  musicFile.value="";
+});
+document.getElementById("playMusic").addEventListener("click",()=>{
+  if(!audio.src){document.getElementById("trackName").textContent="First choose an audio file.";return}
+  audio.play().catch(()=>{document.getElementById("trackName").textContent="Tap Play again to start music."});
+});
+document.getElementById("pauseMusic").addEventListener("click",()=>audio.pause());
+document.getElementById("volume").addEventListener("input",e=>audio.volume=Number(e.target.value));
+
+function startSparkles(){
+  setInterval(()=>{
+    const s=document.createElement("span");s.className="spark";
+    s.textContent=["✦","✧","❄","•"][Math.floor(Math.random()*4)];
+    s.style.left=Math.random()*100+"vw";s.style.animationDuration=(4+Math.random()*5)+"s";
+    s.style.fontSize=(10+Math.random()*16)+"px";document.body.appendChild(s);
+    setTimeout(()=>s.remove(),9500);
+  },450);
+}
+</script>
+</body>
+</html>
