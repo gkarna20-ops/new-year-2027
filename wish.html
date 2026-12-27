@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100817">
+<title>Private New Year Wish</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at top,#51245c,#100817 65%);color:white;font-family:Georgia,serif}
+main{width:min(560px,100%);text-align:center}
+.card{padding:28px 22px;border:1px solid #d9a6ff55;border-radius:24px;background:#ffffff0d;box-shadow:0 15px 45px #0008}
+.eyebrow{font:700 12px Arial;letter-spacing:4px;color:#ffd477}
+h1{font-size:clamp(35px,9vw,58px);margin:20px 0}
+h1 span{color:#ffd477}
+p{color:#e8d8ed;line-height:1.8}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff44;background:#160e20;color:white;font-size:18px;margin:12px 0}
+button{padding:14px 25px;border:0;border-radius:30px;background:linear-gradient(100deg,#b51e78,#762bb1,#d28b2c);color:white;font-size:16px;font-weight:bold}
+#wish{display:none;margin-top:25px;padding:24px;background:#51204c55;border-radius:18px}
+#message{white-space:pre-wrap;font-size:20px;line-height:1.8}
+#song{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
+.error{color:#ff9da9}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<div class="eyebrow">A PRIVATE SURPRISE • 2027</div>
+<h1>Happy New <span>Year</span> ✨</h1>
+<div id="locked">
+<p>This personal wish is encrypted.<br>Enter the password to unlock your surprise.</p>
+<input id="password" type="password" placeholder="Enter wish password" autocomplete="off">
+<button id="unlock">🔐 Unlock My Wish</button>
+<p id="error" class="error"></p>
+</div>
+<div id="wish">
+<div class="eyebrow" id="relation">A SPECIAL WISH FOR YOU</div>
+<h1 id="name"></h1>
+<div id="message"></div>
+<p id="sender"></p>
+<iframe id="song" hidden title="New Year music" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<p>❤️ Happy New Year 2027 ❤️</p>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function fromB64(value){
+ value=value.replace(/-/g,"+").replace(/_/g,"/");
+ while(value.length%4)value+="=";
+ return Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+}
+async function decryptWish(password){
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(params.get("v")!=="1")throw Error("This wish link is invalid.");
+ const salt=fromB64(params.get("s")||"");
+ const iv=fromB64(params.get("i")||"");
+ const data=fromB64(params.get("d")||"");
+ if(salt.length!==16||iv.length!==12||data.length<17)throw Error("This wish link is incomplete.");
+ const material=await crypto.subtle.importKey(
+  "raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]
+ );
+ const key=await crypto.subtle.deriveKey(
+  {name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},
+  material,{name:"AES-GCM",length:256},false,["decrypt"]
+ );
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+$("unlock").addEventListener("click",async()=>{
+ $("unlock").disabled=true;
+ $("error").textContent="Checking password...";
+ try{
+  const data=await decryptWish($("password").value);
+  $("name").textContent=(data.to||"Someone Special")+" ❤️";
+  $("relation").textContent=(data.custom||data.type||"A SPECIAL WISH").toUpperCase();
+  $("message").textContent=data.message||"Happy New Year 2027!";
+  $("sender").textContent="With love, "+(data.from||"Someone special")+" ❤️";
+  if(data.song&&/^[\w-]{11}$/.test(data.song)){
+   $("song").src="https://www.youtube-nocookie.com/embed/"+data.song+"?playsinline=1&rel=0";
+   $("song").hidden=false;
+  }
+  $("locked").style.display="none";
+  $("wish").style.display="block";
+ }catch(e){
+  $("error").textContent="Wrong password or invalid wish link. Please try again.";
+ }finally{$("unlock").disabled=false}
+});
+$("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("unlock").click();
+});
+if(!location.hash) $("error").textContent="No encrypted wish data found in this link.";
+</script>
+</body>
+</html>
