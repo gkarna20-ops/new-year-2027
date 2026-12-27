@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100817">
+<title>A Special Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;color:white;
+ font-family:Georgia,serif;text-align:center;
+ background:radial-gradient(ellipse at 50% 0%,#51245c,#160b25 55%,#07040c);
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;color:#9ccaff;text-shadow:0 0 15px #5b8cff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+main{position:relative;z-index:1;width:min(550px,100%);margin:auto;padding:35px 17px 60px}
+.card{
+ padding:30px 20px;margin:15px 0;border:1px solid #d9a6ff55;
+ border-radius:25px;background:#ffffff0b;
+ box-shadow:0 15px 55px #0008;backdrop-filter:blur(12px)
+}
+.gold{color:#ffd477}
+.eyebrow{font:700 11px Arial;letter-spacing:5px;color:#ffd477}
+h1{font-size:clamp(36px,9vw,55px);margin:20px 0}
+p{color:#e8d8ed;line-height:1.8}
+input{
+ width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff44;
+ background:#160e20;color:white;font-size:18px;margin:12px 0
+}
+button{
+ border:0;border-radius:30px;padding:15px 25px;
+ background:linear-gradient(100deg,#b51e78,#762bb1,#d28b2c);
+ color:white;font-size:16px;font-weight:bold;margin:8px;
+ box-shadow:0 5px 25px #b52b8a55;cursor:pointer
+}
+button:disabled{opacity:.6}
+.hidden{display:none!important}
+#error{color:#ff9da9}
+#intro{min-height:60vh;display:flex;flex-direction:column;justify-content:center}
+.envelope{
+ width:190px;height:130px;margin:35px auto;position:relative;
+ background:linear-gradient(140deg,#a94a91,#4d1d60);
+ border-radius:8px;box-shadow:0 0 40px #d65cff66;
+ cursor:pointer;transition:transform 1s
+}
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;width:0;height:0;
+ border-left:95px solid transparent;border-right:95px solid transparent;
+ border-top:75px solid #d98acb;transform-origin:top;
+ transition:transform 1s;z-index:3
+}
+.envelope:after{
+ content:"♥";position:absolute;inset:35px 0 auto;
+ font-size:42px;color:#ffd477;text-shadow:0 0 20px #ffbd56;z-index:2
+}
+.envelope.open{transform:translateY(20px) scale(1.05)}
+.envelope.open:before{transform:rotateX(180deg)}
+#letter{
+ display:none;margin-top:25px;padding:28px 19px;
+ border:1px solid #ffd47766;border-radius:18px;
+ background:linear-gradient(145deg,#281431,#160d21);
+ box-shadow:0 0 35px #b94dba33;
+}
+#letter.show{display:block;animation:letterIn 1.3s both}
+@keyframes letterIn{from{opacity:0;transform:translateY(35px) scale(.94)}to{opacity:1;transform:none}}
+#receiver{font-size:clamp(32px,8vw,48px);color:#ffe3a5;margin:20px 0;text-shadow:0 0 20px #ffbb55}
+#message{font-size:20px;line-height:1.9;white-space:pre-wrap;min-height:130px}
+#sender{color:#ffd477;font-style:italic;margin-top:25px}
+#song{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;margin-top:20px}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:5}
+.burst{position:absolute;font-size:25px;animation:burst 2.5s ease-out forwards}
+@keyframes burst{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(2) rotate(90deg)}}
+.ending{font-size:20px;color:#ffd477;margin-top:25px}
+
+/* Relationship-specific surprise themes */
+body.theme-wife, body.theme-girlfriend {
+ background:radial-gradient(ellipse at 50% 0%,#8b285e,#260b2b 58%,#09040e);
+}
+body.theme-friend {
+ background:radial-gradient(ellipse at 50% 0%,#164f70,#10142e 58%,#080711);
+}
+body.theme-mummy {
+ background:radial-gradient(ellipse at 50% 0%,#79502b,#302018 58%,#100a08);
+}
+body.theme-brother, body.theme-olderbrother {
+ background:radial-gradient(ellipse at 50% 0%,#174b58,#101b35 58%,#060910);
+}
+body.theme-custom {
+ background:radial-gradient(ellipse at 50% 0%,#513b79,#1a102c 58%,#080510);
+}
+body.theme-wife .card, body.theme-girlfriend .card {
+ border-color:#ff91c977;
+}
+body.theme-friend .card {
+ border-color:#56d8ff88;
+}
+body.theme-mummy .card {
+ border-color:#ffd47799;
+}
+body.theme-brother .card, body.theme-olderbrother .card {
+ border-color:#55e7d588;
+}
+#voiceControls {
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:5px;margin:20px 0;
+}
+#voiceControls button {font-size:14px;padding:12px 17px}
+#extraSurprise,#finalSurprise {
+ margin-top:22px;padding:22px 14px;border-radius:18px;
+ background:#ffffff12;border:1px solid #ffd47766;
+ animation:letterIn 1s both;
+}
+#extraEmoji {font-size:55px;display:block;margin:12px}
+#extraTitle {color:#ffe0a0;font-size:26px}
+#extraText {font-size:17px;line-height:1.8}
+.floatEmoji {
+ position:fixed;top:-60px;z-index:4;pointer-events:none;
+ font-size:27px;animation:emojiFall 5s linear forwards;
+}
+@keyframes emojiFall {
+ to {transform:translateY(115vh) rotate(480deg);opacity:.1}
+}
+#musicNote {font-size:13px;color:#eac9ef}
+
+
+#musicPanel {
+ margin:20px 0;
+ padding:15px;
+ border:1px solid #d99bdc;
+ border-radius:16px;
+ background:rgba(255,255,255,.06);
+}
+#musicPanel h2 {color:#ffd477}
+#song {
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:12px;
+ margin-top:10px;
+}
+
+
+
+/* Occasion Animation Engine */
+.occasion-stage {
+ position:relative; overflow:hidden; min-height:155px;
+ margin:22px auto; padding:20px 12px;
+ border-radius:22px; border:1px solid #ffffff35;
+ background:linear-gradient(145deg,#ffffff15,#ffffff05);
+ display:flex; flex-direction:column; align-items:center;
+ justify-content:center; isolation:isolate;
+}
+.stage-icon {
+ font-size:clamp(58px,16vw,82px);
+ display:block; position:relative; z-index:2;
+ animation:stageFloat 2.8s ease-in-out infinite;
+ filter:drop-shadow(0 8px 18px #0007);
+}
+.stage-caption {
+ font:700 12px Arial; letter-spacing:3px;
+ margin-top:12px; color:#fff; position:relative; z-index:2;
+}
+.stage-orbit {
+ position:absolute; inset:12px; border:1px dashed #ffffff55;
+ border-radius:50%; animation:stageSpin 18s linear infinite;
+}
+.stage-spark {
+ position:absolute; font-size:22px;
+ animation:stageSpark 3s ease-in-out infinite alternate;
+}
+.stage-spark.one {left:12%;top:18%}
+.stage-spark.two {right:12%;top:22%;animation-delay:.8s}
+.stage-spark.three {left:22%;bottom:12%;animation-delay:1.3s}
+@keyframes stageFloat {
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-13px) scale(1.08)}
+}
+@keyframes stageSpin {to{transform:rotate(360deg)}}
+@keyframes stageSpark {
+ from{opacity:.35;transform:scale(.7) rotate(-15deg)}
+ to{opacity:1;transform:scale(1.25) rotate(15deg)}
+}
+body.occasion-birthday .occasion-stage {
+ background:radial-gradient(circle,#a83270,#4a174b);
+ border-color:#ff9bd5;
+}
+body.occasion-anniversary .occasion-stage,
+body.occasion-love .occasion-stage {
+ background:radial-gradient(circle,#a52b57,#45102f);
+ border-color:#ff91b8;
+}
+body.occasion-newyear .occasion-stage {
+ background:radial-gradient(circle,#8d6825,#25173d);
+ border-color:#ffdb7a;
+}
+body.occasion-friendship .occasion-stage {
+ background:radial-gradient(circle,#167b91,#14244c);
+ border-color:#75eaff;
+}
+body.occasion-festival .occasion-stage {
+ background:radial-gradient(circle,#a65c19,#542018);
+ border-color:#ffd078;
+}
+body.occasion-congratulations .occasion-stage {
+ background:radial-gradient(circle,#386b9c,#1c234b);
+ border-color:#a9d8ff;
+}
+body.occasion-custom .occasion-stage {
+ background:radial-gradient(circle,#7950a1,#29143f);
+}
+
+/* Independent occasion visual identities */
+body.occasion-birthday {
+ background:radial-gradient(ellipse at 50% 0%,#9b3c76,#32113d 58%,#100718);
+}
+body.occasion-anniversary,body.occasion-love {
+ background:radial-gradient(ellipse at 50% 0%,#9b294e,#360d29 58%,#10040d);
+}
+body.occasion-newyear {
+ background:radial-gradient(ellipse at 50% 0%,#73501b,#21152f 58%,#080611);
+}
+body.occasion-friendship {
+ background:radial-gradient(ellipse at 50% 0%,#146c88,#101b42 58%,#070b18);
+}
+body.occasion-festival {
+ background:radial-gradient(ellipse at 50% 0%,#9a5a16,#492018 58%,#120806);
+}
+body.occasion-congratulations {
+ background:radial-gradient(ellipse at 50% 0%,#315b83,#171d3e 58%,#070812);
+}
+body.occasion-custom {
+ background:radial-gradient(ellipse at 50% 0%,#68418c,#24113d 58%,#080510);
+}
+body.occasion-birthday .card {border-color:#ff91c9aa}
+body.occasion-anniversary .card,body.occasion-love .card {border-color:#ff718aaa}
+body.occasion-newyear .card {border-color:#ffd477aa}
+body.occasion-friendship .card {border-color:#56d8ffaa}
+body.occasion-festival .card {border-color:#ffb347aa}
+body.occasion-congratulations .card {border-color:#9bc8ffaa}
+
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="fireworks"></div>
+
+<main>
+<section class="card" id="lock">
+ <div class="eyebrow">A SECRET SURPRISE • 2027</div>
+ <h1>Someone has a <span class="gold">Surprise</span> for you ❤️</h1>
+ <p>A little surprise has been prepared with love.<br>Enter your secret password to continue.</p>
+ <input id="password" type="password" placeholder="Enter secret password" autocomplete="off">
+ <button id="unlock">🔐 Unlock Surprise</button>
+ <p id="error"></p>
+</section>
+
+<section class="card hidden" id="intro">
+ <div class="eyebrow">JUST FOR YOU</div>
+ <h1>Hey, <span class="gold" id="introName">Beautiful</span> ❤️</h1>
+ <p>Something special is waiting for you...</p>
+ <div class="occasion-stage" id="introStage"></div>
+ <div class="envelope" id="envelope"></div>
+ <button id="begin">✨ Tap to Begin</button>
+ <p id="musicHint">Your surprise is waiting.</p>
+ <p id="musicNote"></p>
+</section>
+
+<section class="card hidden" id="surprise">
+ <div class="eyebrow">A LETTER FROM THE HEART</div>
+ <h1>Made with <span class="gold">Love</span> ❤️</h1>
+ <p>Every beautiful story deserves a beautiful moment.</p>
+ <div class="occasion-stage" id="surpriseStage"></div>
+ <div id="musicPanel" class="hidden">
+  <h2>🎵 Your Special Song</h2>
+  <p>Play your special song while enjoying this surprise ❤️</p>
+  <iframe id="song" title="Your special song"
+   allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+ </div>
+ <button id="openLetter">💌 Open Your Letter</button>
+
+ <div id="letter">
+  <div class="eyebrow" id="relation"></div>
+  <h1 id="receiver"></h1>
+  <div id="message"></div>
+  <p id="sender"></p>
+
+  <div id="voiceControls">
+   <button id="playVoice">🔊 Read My Wish</button>
+   <button id="pauseVoice">⏸ Pause</button>
+   <button id="replayVoice">🔁 Replay</button>
+  </div>
+  <p id="voiceStatus">Your special message is ready to be heard ❤️</p>
+
+  <button id="nextSurprise">🎁 Reveal Another Surprise</button>
+  <div id="extraSurprise" class="hidden">
+   <span id="extraEmoji">💖</span>
+   <h2 id="extraTitle"></h2>
+   <p id="extraText"></p>
+  </div>
+  <div id="finalSurprise" class="hidden">
+   <div style="font-size:55px">🎆💝✨</div>
+   <h2 class="gold">One Last Thing...</h2>
+   <p id="finalText"></p>
+   <h2>❤️ Happy New Year 2027 ❤️</h2>
+  </div>
+  <div class="ending">❤️ Happy New Year 2027 ❤️</div>
+ </div>
+</section>
+<footer style="color:#a997ae;font:12px Arial;padding:20px">
+Made with love • A special memory for 2027
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let wishData=null;
+
+function fromB64(value){
+ value=value.replace(/-/g,"+").replace(/_/g,"/");
+ while(value.length%4)value+="=";
+ return Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+}
+
+async function decryptWish(password){
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(params.get("v")!=="1")throw Error("Invalid link");
+ const salt=fromB64(params.get("s")||"");
+ const iv=fromB64(params.get("i")||"");
+ const data=fromB64(params.get("d")||"");
+ if(salt.length!==16||iv.length!==12||data.length<17)throw Error("Invalid data");
+ const material=await crypto.subtle.importKey(
+  "raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]
+ );
+ const key=await crypto.subtle.deriveKey(
+  {name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},
+  material,{name:"AES-GCM",length:256},false,["decrypt"]
+ );
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function stars(){
+ for(let i=0;i<45;i++){
+  const s=document.createElement("span");
+  s.className="star";s.textContent="✦";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.fontSize=(8+Math.random()*13)+"px";
+  s.style.animationDelay=Math.random()*3+"s";
+  $("stars").appendChild(s);
+ }
+}
+
+function fireworks(){
+ for(let i=0;i<35;i++){
+  const s=document.createElement("span");
+  s.className="burst";
+  s.textContent=["❤️","✨","✦","💖","🎆"][Math.floor(Math.random()*5)];
+  s.style.left=Math.random()*100+"%";
+  s.style.top=(25+Math.random()*55)+"%";
+  $("fireworks").appendChild(s);
+  setTimeout(()=>s.remove(),2600);
+ }
+}
+
+$("unlock").onclick=async()=>{
+ $("unlock").disabled=true;
+ $("error").textContent="Checking password...";
+ try{
+  wishData=await decryptWish($("password").value);
+  applyRelationshipTheme();
+  $("introName").textContent=wishData.to||"Beautiful";
+  $("lock").classList.add("hidden");
+  $("intro").classList.remove("hidden");
+  $("error").textContent="";
+ }catch(e){
+  console.error("WISH UNLOCK ERROR:", e);
+  $("error").textContent =
+   "Could not open this wish. Please check the password and link.";
+ }finally{$("unlock").disabled=false}
+};
+
+$("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("unlock").click();
+});
+
+
+const themeNames = ["wife","girlfriend","friend","mummy","brother","olderbrother","custom"];
+let surpriseIndex = 0;
+let currentMessage = "";
+let currentUtterance = null;
+
+const surpriseScenes = {
+ wife: [
+  ["🌹","A Thousand Roses","If every rose could express one feeling, all of them would say how special you are to me."],
+  ["💞","Our Beautiful Story","Every moment with you is a memory I want to keep close to my heart."],
+  ["🌙","A Promise From My Heart","May every new morning bring us closer, happier and stronger together."]
+ ],
+ girlfriend: [
+  ["🌹","You Are My Favourite Person","Among all the beautiful things in this world, your smile is one of my favourites."],
+  ["💗","A Little Love Note","You make ordinary moments feel magical. I hope your year is full of smiles."],
+  ["✨","A Wish Just For You","May your dreams shine bright and may happiness always find you."]
+ ],
+ friend: [
+  ["😂","Friendship Level: LEGENDARY","Warning! This friendship comes with unlimited jokes, crazy memories and lifetime fun!"],
+  ["🎉","Party Mode Activated","May your year be full of adventures, laughter, success and unforgettable moments."],
+  ["🤝","Forever Teammates","No matter where life takes us, may our friendship stay strong."]
+ ],
+ mummy: [
+  ["🌷","A Thousand Thank You's","Your love, care and blessings are gifts that words can never fully describe."],
+  ["💛","You Are Our Strength","May your days be filled with peace, good health, happiness and beautiful moments."],
+  ["🙏","A Prayer From My Heart","May every happiness you have given return to you many times over."]
+ ],
+ brother: [
+  ["🎮","Player 1: Best Brother","Achievement unlocked: Having a brother who makes life more exciting!"],
+  ["⚡","Power Up 2027","New year, new missions, bigger dreams and unlimited success. Let's go!"],
+  ["🏆","Legendary Brother","Keep winning, keep smiling and never stop chasing your dreams."]
+ ],
+ olderbrother: [
+  ["🛡️","My Guide and Strength","Thank you for your guidance, support and all the lessons you have shared."],
+  ["🔥","New Level Unlocked","May this year bring you new achievements, strength and success."],
+  ["🏆","Respect Always","Wishing you happiness, peace and success in every step ahead."]
+ ],
+ custom: [
+  ["✨","A Special Person","Some people make life brighter just by being part of it."],
+  ["💝","A Personal Wish","May happiness, peace and success follow you throughout this year."],
+  ["🎆","A Beautiful Beginning","May this new year bring wonderful memories and new possibilities."]
+ ]
+};
+
+const occasionScenes = {
+ birthday:[
+  ["🎂","Your Special Day","Today is all about you. May your life be filled with happiness, laughter and wonderful surprises!"],
+  ["🎈","Make a Wish","Close your eyes, make a beautiful wish and let every dream find its way to you."],
+  ["🎁","A Gift of Happiness","May this new chapter bring you love, success and memories worth keeping forever."]
+ ],
+ anniversary:[
+  ["💍","A Beautiful Journey","Every chapter together makes your story more precious. May your journey continue beautifully."],
+  ["🌹","A Thousand Memories","Every smile, every moment and every little memory makes your bond special."],
+  ["❤️","Forever and Always","May your love grow deeper and your happiness shine brighter with every passing year."]
+ ],
+ newyear:[
+  ["🎆","A Beautiful New Beginning","May the coming year bring happiness, peace, success and unforgettable memories."],
+  ["✨","New Dreams, New Hope","May every new day bring you closer to your dreams."],
+  ["🥂","Cheers to 2027","Wishing you a wonderful year filled with love, laughter and success."]
+ ],
+ love:[
+  ["🌹","A Little Love Note","You make the world feel more beautiful just by being in it."],
+  ["💗","You Are Special","Some feelings are too beautiful to be explained in words."],
+  ["❤️","From My Heart","May this love always bring smiles, warmth and beautiful memories."]
+ ],
+ friendship:[
+  ["😂","Friendship Unlocked","Unlimited jokes, crazy memories and a friendship that deserves its own legend!"],
+  ["🎉","Party Together","May life always give us reasons to laugh and celebrate."],
+  ["🤝","Forever Friends","Distance and time can never erase a true friendship."]
+ ],
+ festival:[
+  ["🪔","Festival of Happiness","May this festival bring light, joy, peace and prosperity to your home."],
+  ["🌼","Blessings and Smiles","May your family be surrounded by love, good health and blessings."],
+  ["✨","A Time to Celebrate","May the spirit of this festival stay in your heart throughout the year."]
+ ],
+ congratulations:[
+  ["🏆","You Did It!","Your effort, courage and dedication have brought you this achievement."],
+  ["🌟","Keep Shining","This is another step toward even bigger dreams and opportunities."],
+  ["🎉","Celebrate Your Success","Be proud of how far you have come. Your journey is inspiring!"]
+ ],
+ custom:[
+  ["✨","A Special Moment","Some moments deserve to be celebrated in a special way."],
+  ["💝","Made Just for You","May happiness and beautiful memories always find you."],
+  ["🌟","A New Chapter","May this occasion open the door to wonderful possibilities."]
+ ]
+};
+
+
+function renderOccasionStage(occasion) {
+ const scenes = {
+  birthday: ["🎂","🎈","🎁","✨","MAKE A WISH"],
+  anniversary: ["💍","🌹","❤️","💕","A BEAUTIFUL JOURNEY"],
+  love: ["❤️","🌹","💗","💋","MADE WITH LOVE"],
+  newyear: ["🎆","✨","🥂","🎇","A NEW BEGINNING"],
+  friendship: ["🎉","😂","🤝","🥳","FRIENDSHIP FOREVER"],
+  festival: ["🪔","🌼","✨","🙏","FESTIVAL OF LIGHTS"],
+  congratulations: ["🏆","🌟","🎉","🥇","YOU DID IT"],
+  custom: ["💝","✨","🎁","🌟","A SPECIAL MOMENT"]
+ };
+
+ const scene = scenes[occasion] || scenes.custom;
+
+ ["introStage","surpriseStage"].forEach(id => {
+  const stage = $(id);
+  if (!stage) return;
+
+  stage.className = "occasion-stage stage-" + occasion;
+  stage.replaceChildren();
+
+  const orbit = document.createElement("div");
+  orbit.className = "stage-orbit";
+  stage.appendChild(orbit);
+
+  const icon = document.createElement("span");
+  icon.className = "stage-icon";
+  icon.textContent = scene[0];
+  stage.appendChild(icon);
+
+  scene.slice(1,4).forEach((emoji,index) => {
+   const spark = document.createElement("span");
+   spark.className = "stage-spark " + ["one","two","three"][index];
+   spark.textContent = emoji;
+   stage.appendChild(spark);
+  });
+
+  const caption = document.createElement("div");
+  caption.className = "stage-caption";
+  caption.textContent = scene[4];
+  stage.appendChild(caption);
+ });
+}
+
+function applyRelationshipTheme() {
+ const type = themeNames.includes(wishData.type) ? wishData.type : "custom";
+ const occasion = ["newyear","birthday","anniversary","love","friendship","festival","congratulations","custom"].includes(wishData.occasion) ? wishData.occasion : "newyear";
+ document.body.classList.add("theme-" + type, "occasion-" + occasion);
+ document.title = (wishData.festival || occasion).toString().toUpperCase() + " • A Special Surprise";
+ renderOccasionStage(occasion);
+ const labels = {
+  wife:"MY LOVE ❤️", girlfriend:"MY SPECIAL PERSON 💗",
+  friend:"BEST FRIEND FOREVER 🎉", mummy:"MY DEAREST MUMMY 🌷",
+  brother:"BROTHER MODE ⚡", olderbrother:"RESPECT TO MY BIG BROTHER 🛡️",
+  custom:(wishData.custom || "A SPECIAL WISH").toUpperCase()
+ };
+ $("relation").textContent = labels[type] + " • " + (occasion==="festival" ? (wishData.festival||"FESTIVAL") : occasion.toUpperCase());
+ const occasionHeadings={
+  newyear:"A NEW YEAR SURPRISE 🎆",
+  birthday:"A BIRTHDAY SURPRISE 🎂",
+  anniversary:"A LOVE STORY 💍",
+  love:"A MESSAGE FROM THE HEART ❤️",
+  friendship:"FRIENDSHIP FOREVER 🎉",
+  festival:"FESTIVAL GREETINGS 🪔",
+  congratulations:"A CELEBRATION OF SUCCESS 🏆",
+  custom:(wishData.customOccasion||"A SPECIAL OCCASION").toUpperCase()
+ };
+ $("intro").querySelector(".eyebrow").textContent=occasionHeadings[occasion];
+ $("surprise").querySelector(".eyebrow").textContent=occasionHeadings[occasion];
+ $("surprise").querySelector("h1").innerHTML=occasion==="birthday" ? 'Made for <span class="gold">Your Day</span> 🎂' :
+  occasion==="anniversary" || occasion==="love" ? 'Made with <span class="gold">Love</span> ❤️' :
+  occasion==="festival" ? 'Festival <span class="gold">Blessings</span> 🪔' :
+  occasion==="congratulations" ? 'Celebrate <span class="gold">Your Success</span> 🏆' :
+  occasion==="friendship" ? 'Made for <span class="gold">Friendship</span> 🎉' :
+  'A <span class="gold">Special</span> Moment ✨';
+ if ($("musicNote")) $("musicNote").textContent = wishData.song ?
+  "🎵 Your special song is ready." : "💫 A special moment made just for you.";
+}
+
+function emojiRain() {
+ const type = themeNames.includes(wishData.type) ? wishData.type : "custom";
+ const sets = {
+  wife:["❤️","🌹","💕","💋","💗"],
+  girlfriend:["💖","🌸","💕","🌹","✨"],
+  friend:["😂","🎉","🥳","🔥","🎊"],
+  mummy:["🌷","🌼","💛","🙏","🌻"],
+  brother:["⚡","🎮","🔥","🏆","💥"],
+  olderbrother:["🛡️","🔥","⚡","🏆","💪"],
+  custom:["✨","💝","🌟","🎁","❤️"]
+ };
+ const emojis = sets[type] || sets.custom;
+ for(let i=0;i<25;i++){
+  const el=document.createElement("span");
+  el.className="floatEmoji";
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+"%";
+  el.style.animationDelay=(Math.random()*2)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5500);
+ }
+}
+
+function speakMessage() {
+ if(!("speechSynthesis" in window)) {
+  $("voiceStatus").textContent="Voice reading is not supported by this browser.";
+  return;
+ }
+ speechSynthesis.cancel();
+ currentUtterance = new SpeechSynthesisUtterance(currentMessage);
+ const devanagari = /[\u0900-\u097F]/.test(currentMessage);
+ currentUtterance.lang = devanagari ? "ne-NP" : "en-US";
+ currentUtterance.rate = ["wife","girlfriend","mummy"].includes(wishData.type) ? 0.88 : 0.98;
+ currentUtterance.pitch = ["wife","girlfriend"].includes(wishData.type) ? 1.12 : 1;
+ currentUtterance.onstart=()=>{$("voiceStatus").textContent="🔊 Your message is being read aloud...";};
+ currentUtterance.onend=()=>{$("voiceStatus").textContent="❤️ Your message has been read. Replay anytime.";};
+ currentUtterance.onerror=()=>{$("voiceStatus").textContent="Voice could not start. Try pressing Read My Wish again.";};
+ speechSynthesis.speak(currentUtterance);
+}
+
+function showNextSurprise() {
+ const type = themeNames.includes(wishData.type) ? wishData.type : "custom";
+ const occasion = ["newyear","birthday","anniversary","love","friendship","festival","congratulations","custom"].includes(wishData.occasion) ? wishData.occasion : "newyear";
+ const scenes = occasionScenes[occasion] || surpriseScenes[type] || surpriseScenes.custom;
+
+ if(surpriseIndex < scenes.length) {
+  const scene = scenes[surpriseIndex];
+  $("extraEmoji").textContent=scene[0];
+  $("extraTitle").textContent=scene[1];
+  $("extraText").textContent=scene[2];
+  $("extraSurprise").classList.remove("hidden");
+  $("extraSurprise").style.animation="none";
+  void $("extraSurprise").offsetWidth;
+  $("extraSurprise").style.animation="";
+  surpriseIndex++;
+  $("nextSurprise").textContent=surpriseIndex < scenes.length ?
+   "🎁 Next Surprise" : "🌟 Reveal Final Surprise";
+  emojiRain();
+  fireworks();
+ } else {
+  const occasion = wishData.occasion || "newyear";
+  const endings = {
+   newyear:"May your year be filled with love, laughter, good health and beautiful memories.",
+   birthday:"May your new age bring happiness, good health, success and dreams come true.",
+   anniversary:"May your bond grow stronger and your journey together remain beautiful.",
+   love:"May your heart always be surrounded by love, warmth and happiness.",
+   friendship:"May our friendship stay strong and our memories keep growing.",
+   festival:"May this festival bring peace, prosperity and happiness to your family.",
+   congratulations:"May this achievement be the beginning of many more successes.",
+   custom:"May this special occasion bring you happiness and beautiful memories."
+  };
+  $("finalText").textContent =
+   "Dear " + (wishData.to || "special person") + ", " +
+   (endings[occasion]||endings.custom) + " " +
+   "With love, " + (wishData.from || "Someone special") + " ❤️";
+  $("finalSurprise").querySelector(".gold").textContent =
+   occasion==="birthday" ? "Make a Wish..." :
+   occasion==="anniversary" ? "Forever Together..." :
+   occasion==="congratulations" ? "Keep Shining..." :
+   occasion==="festival" ? "Warm Blessings..." : "One Last Thing...";
+  $("finalSurprise").querySelector("h2:last-child").textContent =
+   occasion==="birthday" ? "🎂 Happy Birthday ❤️" :
+   occasion==="anniversary" ? "💍 Happy Anniversary ❤️" :
+   occasion==="festival" ? "🪔 Happy " + (wishData.festival||"Festival") + " ❤️" :
+   occasion==="congratulations" ? "🏆 Congratulations ❤️" :
+   occasion==="friendship" ? "🎉 Best Friends Forever ❤️" :
+   occasion==="love" ? "❤️ With Love ❤️" :
+   occasion==="custom" ? "✨ " + (wishData.customOccasion||"Best Wishes") + " ✨" :
+   "🎆 Happy New Year 2027 ❤️";
+  $("letter").querySelector(".ending").textContent =
+   $("finalSurprise").querySelector("h2:last-child").textContent;
+  $("finalSurprise").classList.remove("hidden");
+  $("nextSurprise").classList.add("hidden");
+  emojiRain();
+  fireworks();
+ }
+}
+
+$("begin").onclick=()=>{
+ $("begin").disabled=true;
+ $("musicHint").textContent="Your special moment is beginning...";
+ $("envelope").classList.add("open");
+ if(wishData.song && /^[\w-]{11}$/.test(wishData.song)){
+  $("song").src="https://www.youtube-nocookie.com/embed/"+
+   wishData.song+"?autoplay=1&controls=1&playsinline=1&rel=0";
+  $("musicPanel").classList.remove("hidden");
+ }
+ emojiRain();
+ setTimeout(()=>{
+  $("intro").classList.add("hidden");
+  $("surprise").classList.remove("hidden");
+  fireworks();
+ },1800);
+};
+
+$("openLetter").onclick=()=>{
+ $("openLetter").classList.add("hidden");
+ $("letter").classList.add("show");
+ $("receiver").textContent=(wishData.to||"Someone Special")+" ❤️";
+ $("sender").textContent="With love, "+(wishData.from||"Someone special")+" ❤️";
+
+ currentMessage=wishData.message||"Happy New Year 2027!";
+ $("message").textContent="";
+ let i=0;
+ const timer=setInterval(()=>{
+  $("message").textContent+=currentMessage.charAt(i);
+  i++;
+  if(i>=currentMessage.length)clearInterval(timer);
+ },45);
+
+ $("playVoice").onclick=speakMessage;
+ $("replayVoice").onclick=speakMessage;
+ $("pauseVoice").onclick=()=>{
+  if("speechSynthesis" in window && speechSynthesis.speaking){
+   if(speechSynthesis.paused){
+    speechSynthesis.resume();
+    $("voiceStatus").textContent="🔊 Reading resumed...";
+   } else {
+    speechSynthesis.pause();
+    $("voiceStatus").textContent="⏸ Voice paused.";
+   }
+  }
+ };
+ $("nextSurprise").onclick=showNextSurprise;
+
+ speakMessage();
+ emojiRain();
+ fireworks();
+ setTimeout(fireworks,900);
+};
+
+
+stars();
+if(!location.hash)$("error").textContent="No encrypted wish data found.";
+</script>
+</body>
+</html>

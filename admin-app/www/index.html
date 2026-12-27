@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Wishes Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#f5f5f5;font-family:Arial,sans-serif;padding:20px}
+.container{max-width:600px;margin:auto}
+h1{color:#e8bd65;text-align:center}
+.subtitle{text-align:center;color:#aab2c5}
+.card{background:#151d30;border:1px solid #34415d;border-radius:16px;padding:18px;margin:18px 0}
+label{display:block;margin:14px 0 7px;color:#e8bd65}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #53617c;background:#0b1221;color:white}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:9px;background:#d6a94e;color:#101522;font-weight:bold;font-size:15px}
+.secondary{background:#34415d;color:white}
+.status{color:#9de5b0;text-align:center;min-height:20px}
+.hidden{display:none}
+small{color:#aab2c5}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>GANESH WISHES</h1>
+<p class="subtitle">LOCAL ADMIN CONTROL PANEL</p>
+
+<div class="card" id="setup">
+<h3>First-time Admin Setup</h3>
+<p>Create your private Admin password.</p>
+<label>New Admin Password</label>
+<input id="newAdmin" type="password" placeholder="Create password">
+<label>Confirm Password</label>
+<input id="confirmAdmin" type="password" placeholder="Repeat password">
+<button onclick="createAdmin()">Create Admin Account</button>
+</div>
+
+<div class="card hidden" id="login">
+<h3>Admin Login</h3>
+<label>Admin Password</label>
+<input id="loginPass" type="password" placeholder="Enter password">
+<button onclick="login()">Unlock Admin</button>
+</div>
+
+<div id="panel" class="hidden">
+<div class="card">
+<h3>Wish Settings</h3>
+<label>Default Wish Password</label>
+<input id="wishPassword" type="text" value="2058">
+<label>Default Music URL</label>
+<input id="musicUrl" type="url" placeholder="YouTube or music URL">
+<label>Default Theme</label>
+<select id="theme">
+<option value="romantic">Romantic</option>
+<option value="gold">Golden</option>
+<option value="dark">Dark</option>
+<option value="colorful">Colorful</option>
+</select>
+<label>Animation</label>
+<select id="animation">
+<option value="on">Enabled</option>
+<option value="off">Disabled</option>
+</select>
+<button onclick="saveSettings()">Save Settings</button>
+</div>
+
+<div class="card">
+<h3>Backup & Restore</h3>
+<p><small>Export settings as JSON and import them into the Greeting App.</small></p>
+<button onclick="exportSettings()">Export JSON Backup</button>
+<label>Import JSON Backup</label>
+<input type="file" id="backupFile" accept=".json,application/json">
+<button class="secondary" onclick="importSettings()">Import Settings</button>
+</div>
+
+<div class="card">
+<button class="secondary" onclick="logout()">Lock Admin</button>
+</div>
+</div>
+<p class="status" id="status"></p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "ganesh_wishes_admin_hash";
+const SETTINGS = "ganesh_wishes_local_settings";
+let unlocked = false;
+
+async function hash(text){
+ const data = new TextEncoder().encode(text);
+ const digest = await crypto.subtle.digest("SHA-256",data);
+ return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+function showStatus(msg){$("status").textContent=msg;}
+
+function init(){
+ if(localStorage.getItem(KEY)){
+  $("setup").classList.add("hidden");
+  $("login").classList.remove("hidden");
+ }else{
+  $("setup").classList.remove("hidden");
+ }
+}
+async function createAdmin(){
+ const a=$("newAdmin").value,b=$("confirmAdmin").value;
+ if(a.length<8)return showStatus("Password must be at least 8 characters.");
+ if(a!==b)return showStatus("Passwords do not match.");
+ localStorage.setItem(KEY,await hash(a));
+ $("setup").classList.add("hidden");
+ $("login").classList.remove("hidden");
+ showStatus("Admin account created. Please login.");
+}
+async function login(){
+ const saved=localStorage.getItem(KEY);
+ if(await hash($("loginPass").value)!==saved)return showStatus("Incorrect password.");
+ unlocked=true;
+ $("login").classList.add("hidden");
+ $("panel").classList.remove("hidden");
+ loadSettings();
+ showStatus("Admin unlocked.");
+}
+function logout(){
+ unlocked=false;
+ $("panel").classList.add("hidden");
+ $("login").classList.remove("hidden");
+ $("loginPass").value="";
+ showStatus("Admin locked.");
+}
+function defaults(){
+ return {version:1,defaultWishPassword:"2058",musicUrl:"",theme:"romantic",animation:"on"};
+}
+function loadSettings(){
+ let s;
+ try{s=JSON.parse(localStorage.getItem(SETTINGS))||defaults()}catch(e){s=defaults()}
+ $("wishPassword").value=s.defaultWishPassword||"2058";
+ $("musicUrl").value=s.musicUrl||"";
+ $("theme").value=s.theme||"romantic";
+ $("animation").value=s.animation||"on";
+}
+function readSettings(){
+ return {version:1,defaultWishPassword:$("wishPassword").value,musicUrl:$("musicUrl").value,theme:$("theme").value,animation:$("animation").value};
+}
+function saveSettings(){
+ if(!unlocked)return;
+ localStorage.setItem(SETTINGS,JSON.stringify(readSettings()));
+ showStatus("Settings saved on this device.");
+}
+function exportSettings(){
+ if(!unlocked)return;
+ const blob=new Blob([JSON.stringify(readSettings(),null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="ganesh-wishes-settings.json";a.click();
+ URL.revokeObjectURL(url);
+ showStatus("JSON backup exported.");
+}
+async function importSettings(){
+ if(!unlocked)return;
+ const file=$("backupFile").files[0];
+ if(!file)return showStatus("Please select a JSON file.");
+ try{
+  const s=JSON.parse(await file.text());
+  if(s.version!==1 || typeof s.defaultWishPassword!=="string" ||
+     typeof s.musicUrl!=="string" ||
+     !["romantic","gold","dark","colorful"].includes(s.theme) ||
+     !["on","off"].includes(s.animation))throw Error("Invalid settings file");
+  $("wishPassword").value=s.defaultWishPassword;
+  $("musicUrl").value=s.musicUrl;
+  $("theme").value=s.theme;
+  $("animation").value=s.animation;
+  saveSettings();
+  showStatus("Settings imported. Press Save if needed.");
+ }catch(e){showStatus("Invalid or unsupported JSON backup.");}
+}
+init();
+</script>
+</body>
+</html>

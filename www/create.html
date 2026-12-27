@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100817">
+<title>New Year 2027 | Personalized Wishes</title>
+<style>
+:root{--gold:#ffd477;--pink:#ff62a5;--purple:#a65cff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#51245c 0%,transparent 48%),linear-gradient(145deg,#08050e,#170b24 60%,#090611);overflow-x:hidden}
+main{width:min(900px,100%);margin:auto;padding:25px 15px 60px;text-align:center}
+.hero{padding:35px 10px 20px}
+.eyebrow{font:700 12px Arial;letter-spacing:5px;color:var(--gold)}
+h1{font-size:clamp(40px,10vw,78px);margin:18px 0 8px;text-shadow:0 0 25px #ffb52b88}
+h1 span{color:var(--gold)}
+.year{font:bold clamp(45px,12vw,85px) Arial;color:var(--gold);letter-spacing:9px;text-shadow:0 0 12px #ffb52b,0 0 40px #c44cff;animation:glow 3s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 20px #ff5db8);transform:scale(1.04)}}
+.subtitle{color:#e8d8ed;font-size:18px;line-height:1.6}
+.card{margin:18px auto;padding:22px;border:1px solid #d9a6ff55;border-radius:23px;background:linear-gradient(145deg,#ffffff13,#ffffff05);box-shadow:0 15px 45px #0007;backdrop-filter:blur(12px);text-align:left}
+.card h2{font:700 15px Arial;letter-spacing:2px;color:var(--gold);margin:0 0 16px}
+label{display:block;font:13px Arial;color:#e8d8ed;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ffffff38;border-radius:12px;background:#160e20;color:white;font:16px Arial;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:95px;resize:vertical}
+select option{background:#160e20;color:white}
+button{border:0;border-radius:999px;padding:13px 19px;color:white;background:#ffffff18;font:15px Arial;cursor:pointer;margin:5px}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(100deg,#b51e78,#762bb1,#d28b2c);box-shadow:0 5px 22px #b52b8a40}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.actions button{flex:1}
+.preview{min-height:210px;text-align:center;display:grid;place-items:center;background:radial-gradient(circle,#51204c,#160d20 70%);border-radius:17px;padding:25px}
+.preview h2{font:700 13px Arial;letter-spacing:3px;color:var(--gold)}
+#previewName{font-size:clamp(30px,7vw,48px);color:#ffe2a0;margin:12px 0}
+#previewMessage{font-size:19px;line-height:1.7;white-space:pre-wrap}
+.countdown{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.time{background:#ffffff12;border:1px solid #ffffff20;border-radius:14px;padding:12px;min-width:75px}
+.time strong{display:block;color:var(--gold);font:bold 26px Arial}
+.time small{font:10px Arial;color:#d9c8df}
+.music-note{font:13px Arial;color:#cbbbd5;line-height:1.6}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;margin-top:12px}
+footer{text-align:center;color:#a997ae;font:12px Arial;margin-top:35px}
+.spark{position:fixed;top:-20px;z-index:-1;pointer-events:none;color:var(--gold);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.hidden{display:none!important}
+@media(max-width:500px){.card{padding:16px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions button{margin:2px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">A SPECIAL MOMENT • 2027</div>
+    <h1>Happy New <span>Year</span></h1>
+    <p class="subtitle">A new year, a new beginning, and a special wish just for you.</p>
+    <div class="year">✦ 2027 ✦</div>
+  </header>
+
+  <section class="card">
+    <h2>⏳ NEW YEAR COUNTDOWN</h2>
+    <div class="countdown">
+      <div class="time"><strong id="days">00</strong><small>DAYS</small></div>
+      <div class="time"><strong id="hours">00</strong><small>HOURS</small></div>
+      <div class="time"><strong id="minutes">00</strong><small>MINUTES</small></div>
+      <div class="time"><strong id="seconds">00</strong><small>SECONDS</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>💌 CREATE A PERSONALIZED WISH</h2>
+    <label for="relation">Who are you sending this wish to?</label>
+    <select id="relation">
+      <option value="friend">Friend</option>
+      <option value="girlfriend">Girlfriend</option>
+      <option value="wife">Wife</option>
+      <option value="mummy">Mummy</option>
+      <option value="brother">Brother</option>
+      <option value="olderbrother">Older Brother</option>
+      <option value="custom">Custom Relationship</option>
+    </select>
+
+    <label for="occasion">Choose Greeting Occasion</label>
+    <select id="occasion">
+      <option value="newyear">🎆 New Year</option>
+      <option value="birthday">🎂 Birthday</option>
+      <option value="anniversary">💍 Anniversary</option>
+      <option value="love">❤️ Love & Romance</option>
+      <option value="friendship">🎉 Friendship</option>
+      <option value="festival">🪔 Festival</option>
+      <option value="congratulations">🏆 Congratulations</option>
+      <option value="custom">✨ Custom Occasion</option>
+    </select>
+
+    <div id="festivalWrap" class="hidden">
+      <label for="festivalName">Select Festival</label>
+      <select id="festivalName">
+        <option value="Dashain">Dashain</option>
+        <option value="Tihar">Tihar</option>
+        <option value="Holi">Holi</option>
+        <option value="Chhath">Chhath</option>
+        <option value="Teej">Teej</option>
+        <option value="Christmas">Christmas</option>
+        <option value="Eid">Eid</option>
+        <option value="Other Festival">Other Festival</option>
+      </select>
+    </div>
+
+    <div id="occasionCustomWrap" class="hidden">
+      <label for="customOccasion">Your Occasion</label>
+      <input id="customOccasion" placeholder="Example: Graduation, Promotion...">
+    </div>
+
+    <div id="customWrap" class="hidden">
+      <label for="customRelation">Your relationship</label>
+      <input id="customRelation" placeholder="Example: Best Friend, Sister...">
+    </div>
+    <label for="receiver">Receiver's Name</label>
+    <input id="receiver" placeholder="Enter their name">
+    <label for="sender">Your Name</label>
+    <input id="sender" placeholder="Enter your name">
+    <label for="message">Personal Message</label>
+    <textarea id="message" placeholder="Write your personal greeting..."></textarea>
+    <div class="actions">
+      <button id="makeWish" class="primary">✨ Create Wish</button>
+      <button id="randomWish">🎲 New Message</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎁 YOUR PERSONAL SURPRISE</h2>
+    <div class="preview">
+      <div>
+        <h2 id="previewRelation">A SPECIAL WISH FOR YOU</h2>
+        <div id="previewName">Someone Special ❤️</div>
+        <div id="previewMessage">May your New Year be filled with happiness, love, peace and beautiful moments.</div>
+        <p id="previewFrom" style="color:#ffd477">With love ❤️</p>
+        <button class="primary" id="giftButton">🎁 Open Your Surprise</button>
+        <p id="giftMessage" class="hidden">✨ May 2027 bring you endless reasons to smile! ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎵 NEW YEAR MUSIC</h2>
+    <p class="music-note">Search any song on YouTube, copy its video link and paste it here. Press Play inside the player.</p>
+    <label for="songSearch">Search song or artist</label>
+    <input id="songSearch" placeholder="Example: Happy New Year song">
+    <button class="primary" id="searchSong">🔎 Search on YouTube</button>
+    <label for="songLink">Paste YouTube video link</label>
+    <input id="songLink" type="url" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="actions">
+      <button class="primary" id="loadSong">▶ Load Music</button>
+      <button id="clearSong">✕ Clear Music</button>
+    </div>
+    <div id="musicStatus" class="music-note">No song selected.</div>
+    <iframe id="musicPlayer" class="hidden" title="YouTube Music Player" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  </section>
+
+  <section class="card">
+    <h2>📲 SHARE YOUR PERSONALIZED WISH</h2>
+    <p class="music-note">Create a unique link for each person and send it through WhatsApp.</p>
+    <label for="wishPassword">Private Wish Password (default: 2058)</label>
+    <input id="wishPassword" type="password" value="2058" autocomplete="new-password">
+    <p class="music-note">Share this password separately from the wish link.</p>
+    <div class="actions">
+      <button class="primary" id="generateLink">🔗 Generate Personal Link</button>
+      <button id="copyLink">📋 Copy Link</button>
+      <button id="whatsapp">💚 Share on WhatsApp</button>
+    </div>
+    <label for="shareLink">Your personalized link</label>
+    <input id="shareLink" readonly placeholder="Generate your personal link first">
+    <p class="music-note">Anyone with this link can open the greeting. No account or app installation is required.</p>
+  </section>
+
+  <footer>Made with ❤️ • New Year 2027 • Spread happiness everywhere</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const templates={
+ friend:"Dear {name}, may this New Year bring you amazing adventures, success, laughter and unforgettable memories. Thank you for being a wonderful friend. Happy New Year 2027! ❤️",
+ girlfriend:"My dear {name}, you make every moment more beautiful. May our bond grow stronger and may your year be full of love, happiness and dreams coming true. Happy New Year 2027! ❤️",
+ wife:"My love {name}, every year with you is a blessing. May our life be filled with more love, peace, laughter and beautiful memories. Happy New Year 2027! ❤️",
+ mummy:"Dear Mummy {name}, thank you for your endless love, care and blessings. May you always stay happy, healthy and peaceful. Happy New Year 2027! ❤️",
+ brother:"Dear {name}, wishing you success, courage, happiness and new opportunities this year. Keep shining, brother. Happy New Year 2027! ❤️",
+ olderbrother:"Dear Big Brother {name}, thank you for your guidance, support and care. May 2027 bring you great success, good health and happiness. Happy New Year! ❤️",
+ custom:"Dear {name}, wishing you a beautiful year full of happiness, peace, success and unforgettable memories. Happy New Year 2027! ❤️"
+};
+const relationNames={friend:"MY DEAR FRIEND",girlfriend:"MY SPECIAL PERSON",wife:"MY LOVE",mummy:"MY DEAREST MUMMY",brother:"MY BROTHER",olderbrother:"MY RESPECTED BIG BROTHER",custom:"A SPECIAL WISH FOR YOU"};
+let generatedUrl="";
+function relation(){return $("relation").value}
+const occasionNames={
+ newyear:"HAPPY NEW YEAR 🎆",
+ birthday:"HAPPY BIRTHDAY 🎂",
+ anniversary:"HAPPY ANNIVERSARY 💍",
+ love:"A MESSAGE FROM THE HEART ❤️",
+ friendship:"FRIENDSHIP FOREVER 🎉",
+ festival:"FESTIVAL GREETINGS 🪔",
+ congratulations:"CONGRATULATIONS 🏆",
+ custom:"A SPECIAL GREETING ✨"
+};
+
+const occasionMessages={
+ newyear:"May this New Year bring you happiness, success, good health and beautiful memories. Happy New Year 2027! ❤️",
+ birthday:"May your birthday be filled with laughter, love, wonderful surprises and dreams coming true. Happy Birthday! 🎂❤️",
+ anniversary:"Every moment together is a beautiful memory. May your bond grow stronger with every passing year. Happy Anniversary! ❤️",
+ love:"You make ordinary moments extraordinary. May our love continue to grow with every heartbeat. ❤️🌹",
+ friendship:"Life is better with a friend like you. Wishing you endless laughter, adventures and unforgettable memories! 🎉",
+ festival:"May this festival bring happiness, peace, prosperity and blessings to your family. Warm wishes! 🪔",
+ congratulations:"Your hard work and dedication have brought you this achievement. Keep shining and reaching higher! 🏆",
+ custom:"Wishing you happiness, success, peace and countless beautiful moments. This special day is yours! ✨"
+};
+
+function messageFor(type,name,occasion){
+ const occ=occasion||( $("occasion") ? $("occasion").value : "newyear");
+ let msg=occasionMessages[occ]||occasionMessages.custom;
+ if(occ==="festival" && $("festivalName")){
+  const festival=$("festivalName").value;
+  msg=msg.replace("this festival","this "+festival);
+ }
+ if(occ==="custom" && $("customOccasion") && $("customOccasion").value.trim()){
+  msg=msg.replace("This special day", "Your "+$("customOccasion").value.trim());
+ }
+ return msg.replaceAll("{name}",name||"you");
+}
+function render(){
+ const type=relation(),name=$("receiver").value.trim()||"Someone Special";
+ const sender=$("sender").value.trim()||"With love";
+ const custom=$("customRelation").value.trim();
+ const occasion=$("occasion").value;
+ $("customWrap").classList.toggle("hidden",type!=="custom");
+ $("festivalWrap").classList.toggle("hidden",occasion!=="festival");
+ $("occasionCustomWrap").classList.toggle("hidden",occasion!=="custom");
+ $("previewRelation").textContent=occasionNames[occasion]||occasionNames.custom;
+ $("previewName").textContent=name+" ❤️";
+ $("previewMessage").textContent=$("message").value.trim()||messageFor(type,name);
+ $("previewFrom").textContent="With love, "+sender+" ❤️";
+}
+$("relation").addEventListener("change",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("occasion").addEventListener("change",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("festivalName").addEventListener("change",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("customOccasion").addEventListener("input",()=>{
+ render();
+});
+["receiver","sender","message","customRelation"].forEach(id=>$(id).addEventListener("input",render));
+$("makeWish").addEventListener("click",()=>{
+ if(!$("receiver").value.trim()){alert("Please enter the receiver's name.");$("receiver").focus();return}
+ if(!$("message").value.trim())$("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("randomWish").addEventListener("click",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("giftButton").addEventListener("click",()=>{
+ $("giftMessage").classList.remove("hidden");
+ $("giftButton").textContent="❤️ Surprise Opened";
+ fireworks();
+});
+function getVideoId(value){
+ try{
+  const u=new URL(value.trim()),host=u.hostname.toLowerCase().replace(/^www\./,"");
+  if(host==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;
+  if(["youtube.com","m.youtube.com","music.youtube.com"].includes(host)){
+   if(u.pathname==="/watch")return u.searchParams.get("v");
+   const parts=u.pathname.split("/").filter(Boolean);
+   if(["embed","shorts","live"].includes(parts[0]))return parts[1]||null;
+  }
+ }catch(e){}
+ return null;
+}
+$("searchSong").addEventListener("click",()=>{
+ const q=$("songSearch").value.trim();
+ if(!q){$("musicStatus").textContent="Enter a song name first.";return}
+ window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q),"_blank","noopener");
+ $("musicStatus").textContent="YouTube search opened. Copy a video link and paste it above.";
+});
+$("loadSong").addEventListener("click",()=>{
+ const id=getVideoId($("songLink").value);
+ if(!id||!/^[\w-]{11}$/.test(id)){$("musicStatus").textContent="Please enter a valid YouTube video link.";return}
+ $("musicPlayer").src="https://www.youtube-nocookie.com/embed/"+id+"?playsinline=1&rel=0";
+ $("musicPlayer").classList.remove("hidden");
+ $("musicStatus").textContent="Song loaded. Press Play in the YouTube player.";
+});
+$("clearSong").addEventListener("click",()=>{
+ $("musicPlayer").src="about:blank";$("musicPlayer").classList.add("hidden");
+ $("songLink").value="";$("musicStatus").textContent="Music cleared.";
+});
+
+function toB64(bytes){
+ return btoa(String.fromCharCode(...new Uint8Array(bytes)))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function fromB64(value){
+ value=value.replace(/-/g,"+").replace(/_/g,"/");
+ while(value.length%4)value+="=";
+ return Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+}
+async function encryptWish(data,password){
+ const enc=new TextEncoder();
+ const salt=crypto.getRandomValues(new Uint8Array(16));
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const material=await crypto.subtle.importKey(
+  "raw",enc.encode(password),"PBKDF2",false,["deriveKey"]
+ );
+ const key=await crypto.subtle.deriveKey(
+  {name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},
+  material,{name:"AES-GCM",length:256},false,["encrypt"]
+ );
+ const encrypted=await crypto.subtle.encrypt(
+  {name:"AES-GCM",iv},key,enc.encode(JSON.stringify(data))
+ );
+ return {s:toB64(salt),i:toB64(iv),d:toB64(encrypted)};
+}
+async function buildLink(){
+ const name=$("receiver").value.trim(),sender=$("sender").value.trim();
+ const password=$("wishPassword").value;
+ if(!name){alert("Please enter the receiver's name.");$("receiver").focus();return ""}
+ if(!password){alert("Please enter a password.");$("wishPassword").focus();return ""}
+ if(!window.crypto?.subtle){alert("Please open this page using HTTPS.");return ""}
+ const data={
+  to:name,from:sender,type:relation(),
+  custom:$("customRelation").value.trim(),
+  occasion:$("occasion").value,
+  festival:$("festivalName").value,
+  customOccasion:$("customOccasion").value.trim(),
+  message:$("message").value.trim()||messageFor(relation(),name),
+  song:getVideoId($("songLink").value)||""
+ };
+ try{
+  const encrypted=await encryptWish(data,password);
+  const u=new URL("wish.html", "https://gkarna20-ops.github.io/new-year-2027/");
+  u.hash=new URLSearchParams({v:"1",s:encrypted.s,i:encrypted.i,d:encrypted.d}).toString();
+  generatedUrl=u.toString();
+  $("shareLink").value=generatedUrl;
+  return generatedUrl;
+ }catch(e){
+  alert("Could not encrypt this wish. Please use the HTTPS website.");
+  console.error(e);return "";
+ }
+}
+$("generateLink").addEventListener("click",async()=>{
+ $("generateLink").disabled=true;
+ try{await buildLink()}finally{$("generateLink").disabled=false}
+});
+$("copyLink").addEventListener("click",async()=>{
+ const link=await buildLink();
+ if(!link)return;
+ try{
+  await navigator.clipboard.writeText(link);
+  alert("Fresh encrypted wish link copied!");
+ }catch(e){
+  $("shareLink").focus();
+  $("shareLink").select();
+  alert("Select and copy your new link.");
+ }
+});
+
+$("whatsapp").addEventListener("click",async()=>{
+ const link=await buildLink();
+ if(!link)return;
+ const name=$("receiver").value.trim();
+ const text="A private "+($("occasion").value==="festival"?$("festivalName").value:occasionNames[$("occasion").value])+" surprise for you, "+name+
+  "! ❤️ Open this link: "+link+
+  " Password will be sent separately.";
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+});
+function loadPersonalLink(){
+ const q=new URLSearchParams(location.search),name=q.get("to");
+ if(!name)return;
+ const type=templates[q.get("type")]?q.get("type"):"custom";
+ $("receiver").value=name;$("sender").value=q.get("from")||"";
+ $("relation").value=type;
+ $("customRelation").value=q.get("custom")||"";
+ $("message").value=q.get("message")||messageFor(type,name);
+ render();
+ $("makeWish").textContent="✨ Wish Ready";
+ const song=q.get("song");
+ if(song&&/^[\w-]{11}$/.test(song)){
+  $("songLink").value="https://www.youtube.com/watch?v="+song;
+  $("musicPlayer").src="https://www.youtube-nocookie.com/embed/"+song+"?playsinline=1&rel=0";
+  $("musicPlayer").classList.remove("hidden");
+  $("musicStatus").textContent="A song was included with this wish. Press Play.";
+ }
+}
+function countdown(){
+ const target=new Date("2027-01-01T00:00:00").getTime(),now=Date.now();
+ let d=Math.max(0,target-now);
+ $("days").textContent=Math.floor(d/86400000);
+ $("hours").textContent=Math.floor(d%86400000/3600000);
+ $("minutes").textContent=Math.floor(d%3600000/60000);
+ $("seconds").textContent=Math.floor(d%60000/1000);
+}
+function fireworks(){
+ for(let i=0;i<35;i++){
+  const s=document.createElement("span");s.className="spark";
+  s.textContent=["✦","✧","✨","❄"][Math.floor(Math.random()*4)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(3+Math.random()*4)+"s";
+  s.style.fontSize=(12+Math.random()*18)+"px";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),7500);
+ }
+}
+setInterval(fireworks,1800);
+setInterval(countdown,1000);
+countdown();render();loadPersonalLink();
+</script>
+</body>
+</html>
