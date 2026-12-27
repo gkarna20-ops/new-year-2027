@@ -217,7 +217,7 @@ $("clearSong").addEventListener("click",()=>{
 function buildLink(){
  const name=$("receiver").value.trim(),sender=$("sender").value.trim();
  if(!name){alert("Please enter the receiver's name.");$("receiver").focus();return ""}
- const u=new URL(location.href);
+ const u=new URL("https://gkarna20-ops.github.io/new-year-2027/");
  u.search="";
  u.searchParams.set("to",name);
  u.searchParams.set("from",sender);
