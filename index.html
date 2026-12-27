@@ -2,631 +2,285 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b18">
-<title>New Year 2027 Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100817">
+<title>New Year 2027 | Personalized Wishes</title>
 <style>
-:root{--gold:#ffd36a;--pink:#ff6f9f;--ink:#100b18}
+:root{--gold:#ffd477;--pink:#ff62a5;--purple:#a65cff}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 15%,#39203e 0,#160f20 45%,#09070d 100%);color:#fff;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
-button,input{font:inherit}
-button{border:1px solid #ffffff35;background:#ffffff12;color:white;padding:11px 16px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
-button:hover{background:#ffffff28}
-#lock{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:linear-gradient(135deg,#100b18ee,#34132dee),repeating-linear-gradient(90deg,#5b1830 0 12px,#2a1024 12px 24px)}
-.lock-card{width:min(90%,390px);padding:32px 24px;text-align:center;border:1px solid #ffffff35;border-radius:24px;background:#160d20dd;box-shadow:0 25px 80px #0009}
-.lock-card h1{color:var(--gold);letter-spacing:3px;margin:0 0 8px}
-.lock-card p{color:#ead9e8}
-#pin{width:190px;text-align:center;letter-spacing:12px;font-size:25px;padding:12px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff12;color:white;outline:none}
-#unlock{display:block;margin:18px auto 0;background:linear-gradient(90deg,#a52c63,#d88b38);border:0}
-#error{height:20px;color:#ff9ab2;font:14px Arial}
-main{max-width:900px;margin:auto;padding:28px 16px 50px;text-align:center}
-.eyebrow{letter-spacing:5px;color:var(--gold);font:700 12px Arial,sans-serif}
-h1.hero{font-size:clamp(38px,9vw,76px);line-height:1.02;margin:12px 0;color:#fff;text-shadow:0 0 24px #ffb6c855}
-h1.hero span{color:var(--gold)}
-.subtitle{color:#e8d8e8;font-size:18px;margin:0 auto 24px}
-.frame{position:relative;width:min(100%,650px);margin:25px auto 18px;padding:12px;border:1px solid #f8d99c88;border-radius:22px;background:linear-gradient(135deg,#fff2d722,#ffffff08);box-shadow:0 20px 65px #0009}
-.photo-wrap{height:clamp(260px,62vw,470px);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#3d2442,#17101e);display:grid;place-items:center}
-#photo{width:100%;height:100%;object-fit:contain;display:none}
-#empty{padding:25px;color:#ead9e8;line-height:1.7}
-.photo-caption{color:var(--gold);font-style:italic;margin:13px 0 0}
-.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:16px auto}
-.primary{background:linear-gradient(90deg,#a52c63,#bd7834);border:0}
-.panel{width:min(100%,650px);margin:20px auto;padding:18px;text-align:left;border:1px solid #ffffff2b;border-radius:18px;background:#ffffff0b}
-.panel h3{margin:0 0 12px;color:var(--gold);font:600 15px Arial,sans-serif;letter-spacing:1px}
-.file-label{display:inline-flex;align-items:center;gap:8px;border:1px dashed #ffffff70;border-radius:12px;padding:12px 14px;cursor:pointer;color:#fff;background:#ffffff0d;margin:4px 6px 4px 0}
-input[type=file]{display:none}
-input[type=range]{width:100%;accent-color:#f3bd62}
-.music-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#trackName{color:#e8d8e8;font:13px Arial,sans-serif;overflow-wrap:anywhere}
-.wish{max-width:650px;margin:28px auto 10px;font-size:clamp(19px,4vw,25px);line-height:1.55;color:#f8e9ef}
-footer{color:#a997ae;font:12px Arial,sans-serif;margin-top:35px}
-.spark{position:fixed;top:-15px;color:#ffd36a;pointer-events:none;animation:fall linear forwards;z-index:0}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#51245c 0%,transparent 48%),linear-gradient(145deg,#08050e,#170b24 60%,#090611);overflow-x:hidden}
+main{width:min(900px,100%);margin:auto;padding:25px 15px 60px;text-align:center}
+.hero{padding:35px 10px 20px}
+.eyebrow{font:700 12px Arial;letter-spacing:5px;color:var(--gold)}
+h1{font-size:clamp(40px,10vw,78px);margin:18px 0 8px;text-shadow:0 0 25px #ffb52b88}
+h1 span{color:var(--gold)}
+.year{font:bold clamp(45px,12vw,85px) Arial;color:var(--gold);letter-spacing:9px;text-shadow:0 0 12px #ffb52b,0 0 40px #c44cff;animation:glow 3s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 20px #ff5db8);transform:scale(1.04)}}
+.subtitle{color:#e8d8ed;font-size:18px;line-height:1.6}
+.card{margin:18px auto;padding:22px;border:1px solid #d9a6ff55;border-radius:23px;background:linear-gradient(145deg,#ffffff13,#ffffff05);box-shadow:0 15px 45px #0007;backdrop-filter:blur(12px);text-align:left}
+.card h2{font:700 15px Arial;letter-spacing:2px;color:var(--gold);margin:0 0 16px}
+label{display:block;font:13px Arial;color:#e8d8ed;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ffffff38;border-radius:12px;background:#160e20;color:white;font:16px Arial;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:95px;resize:vertical}
+select option{background:#160e20;color:white}
+button{border:0;border-radius:999px;padding:13px 19px;color:white;background:#ffffff18;font:15px Arial;cursor:pointer;margin:5px}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(100deg,#b51e78,#762bb1,#d28b2c);box-shadow:0 5px 22px #b52b8a40}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.actions button{flex:1}
+.preview{min-height:210px;text-align:center;display:grid;place-items:center;background:radial-gradient(circle,#51204c,#160d20 70%);border-radius:17px;padding:25px}
+.preview h2{font:700 13px Arial;letter-spacing:3px;color:var(--gold)}
+#previewName{font-size:clamp(30px,7vw,48px);color:#ffe2a0;margin:12px 0}
+#previewMessage{font-size:19px;line-height:1.7;white-space:pre-wrap}
+.countdown{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.time{background:#ffffff12;border:1px solid #ffffff20;border-radius:14px;padding:12px;min-width:75px}
+.time strong{display:block;color:var(--gold);font:bold 26px Arial}
+.time small{font:10px Arial;color:#d9c8df}
+.music-note{font:13px Arial;color:#cbbbd5;line-height:1.6}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;margin-top:12px}
+footer{text-align:center;color:#a997ae;font:12px Arial;margin-top:35px}
+.spark{position:fixed;top:-20px;z-index:-1;pointer-events:none;color:var(--gold);animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
 .hidden{display:none!important}
-@media(max-width:480px){main{padding-top:22px}.panel{padding:14px}.controls button{padding:10px 13px}}
-
-/* NEW YEAR DEMO FEATURES */
-.demo-title{color:var(--gold);font:700 14px Arial,sans-serif;letter-spacing:2px;margin-bottom:12px}
-.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.count-box{background:#ffffff12;border:1px solid #ffffff25;border-radius:13px;padding:13px 4px}
-.count-box strong{display:block;color:var(--gold);font:700 clamp(22px,6vw,34px) Arial}
-.count-box span{font:10px Arial;color:#e8d8e8}
-.demo-result{color:#f8e9ef;line-height:1.6;margin:14px 0;min-height:25px}
-.gift{font-size:75px;cursor:pointer;display:inline-block;transition:transform .3s}
-.gift:hover{transform:scale(1.12) rotate(-8deg)}
-.demo-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
-#visualizer{width:100%;height:90px;background:#100b18;border-radius:12px;border:1px solid #ffffff22}
-#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-.confetti{position:fixed;top:-20px;z-index:40;pointer-events:none;animation:confettiFall linear forwards}
-@keyframes confettiFall{to{transform:translateY(110vh) rotate(900deg);opacity:0}}
-
-
-/* PREMIUM BLACK GOLD PURPLE THEME */
-:root{
- --gold:#ffd36a;
- --pink:#ff6fba;
- --ink:#090611;
-}
-body{
- background:
- radial-gradient(ellipse at 50% 0%,#49205d 0%,transparent 42%),
- radial-gradient(ellipse at 90% 55%,#301044 0%,transparent 40%),
- linear-gradient(145deg,#08050e,#130b20 55%,#090611);
-}
-main{max-width:1200px;padding-top:34px}
-h1.hero{
- font-size:clamp(42px,9vw,92px);
- text-shadow:0 0 20px #ffb52b88,0 0 55px #bd38ff55;
-}
-h1.hero span{
- background:linear-gradient(120deg,#fff2a6,#ffbd35,#ff70bd);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
-}
-.subtitle{max-width:700px}
-.panel,.frame{
- background:linear-gradient(145deg,#ffffff12,#ffffff04);
- border:1px solid #d7a7ff45;
- box-shadow:0 12px 40px #0008,inset 0 1px #ffffff15;
- backdrop-filter:blur(15px);
-}
-.panel{
- border-radius:22px;
- transition:transform .25s,border-color .25s,box-shadow .25s;
-}
-.panel:hover{
- transform:translateY(-3px);
- border-color:#ffd36a99;
- box-shadow:0 15px 42px #a32cff20;
-}
-.frame{
- border-color:#ffd36a99;
- box-shadow:0 0 25px #ffb52b20,0 20px 65px #0009;
-}
-button,.file-label{
- transition:transform .2s,box-shadow .2s,background .2s;
-}
-button:hover,.file-label:hover{
- transform:translateY(-2px);
- box-shadow:0 0 18px #ffbd3550;
-}
-.primary{
- background:linear-gradient(110deg,#a51e73,#6825a5,#d58b25);
- box-shadow:0 5px 20px #b52b8a40;
-}
-.demo-title{color:#ffdb79}
-.premium-year{
- width:max-content;
- max-width:100%;
- margin:12px auto 20px;
- padding:4px 25px;
- font:bold clamp(40px,11vw,76px) Arial,sans-serif;
- letter-spacing:8px;
- color:#ffd36a;
- text-shadow:0 0 10px #ffb52b,0 0 35px #e34bff;
- animation:yearGlow 3s ease-in-out infinite alternate;
-}
-@keyframes yearGlow{
- from{filter:drop-shadow(0 0 5px #ffbd35);transform:scale(1)}
- to{filter:drop-shadow(0 0 18px #e44bff);transform:scale(1.035)}
-}
-.youtube-box{
- margin-top:16px;
- padding:15px;
- border:1px solid #d68bff55;
- border-radius:16px;
- background:#09061199;
-}
-.youtube-box input{
- min-width:0;width:100%;
- padding:12px;border-radius:10px;
- border:1px solid #ffffff40;
- background:#ffffff10;color:white;
- outline:none;margin:5px 0 10px;
-}
-.youtube-box input:focus{border-color:#ffd36a}
-.youtube-player{
- width:100%;aspect-ratio:16/9;
- border:0;border-radius:13px;
- background:#05030a;
- margin-top:12px;
-}
-.youtube-help{font:12px Arial,sans-serif;color:#cbb9d5;line-height:1.6}
-@media(max-width:600px){
- main{padding:20px 12px 40px}
- .panel{padding:15px}
- .premium-year{letter-spacing:5px}
-}
-
+@media(max-width:500px){.card{padding:16px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions button{margin:2px}}
 </style>
 </head>
 <body>
-<div id="lock">
-  <div class="lock-card">
-    <div style="font-size:42px">🎆</div>
-    <h1>NEW YEAR 2027</h1>
-    <p>A little surprise is waiting for you…</p>
-    <p style="font:12px Arial,sans-serif;letter-spacing:2px;color:#d8b9d0">ENTER YOUR SECRET PIN</p>
-    <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="PIN">
-    <button id="unlock" class="primary">UNLOCK SURPRISE ✨</button>
-    <div id="error"></div>
-  </div>
-</div>
-
 <main>
-  <div class="eyebrow">A SPECIAL MOMENT • 2027</div>
-  <h1 class="hero">Happy New <span>Year</span></h1>
-  <p class="subtitle">A new year, a new chapter, and beautiful memories.</p>
-  <div class="premium-year">✦ 2027 ✦</div>
+  <header class="hero">
+    <div class="eyebrow">A SPECIAL MOMENT • 2027</div>
+    <h1>Happy New <span>Year</span></h1>
+    <p class="subtitle">A new year, a new beginning, and a special wish just for you.</p>
+    <div class="year">✦ 2027 ✦</div>
+  </header>
 
-  <section class="frame">
-    <div class="photo-wrap">
-      <img id="photo" alt="Your selected memory">
-      <div id="empty">📸<br><strong>Your photos go here</strong><br>Use “Choose Photos” below to add your memories.</div>
+  <section class="card">
+    <h2>⏳ NEW YEAR COUNTDOWN</h2>
+    <div class="countdown">
+      <div class="time"><strong id="days">00</strong><small>DAYS</small></div>
+      <div class="time"><strong id="hours">00</strong><small>HOURS</small></div>
+      <div class="time"><strong id="minutes">00</strong><small>MINUTES</small></div>
+      <div class="time"><strong id="seconds">00</strong><small>SECONDS</small></div>
     </div>
-    <div class="photo-caption" id="photoCaption">Every picture tells a beautiful story.</div>
   </section>
 
-  <div class="controls">
-    <button id="prev">⟵ Previous</button>
-    <span id="counter" style="color:#f4d9a0;font:13px Arial,sans-serif">0 / 0</span>
-    <button id="next">Next ⟶</button>
-  </div>
-
-  <section class="panel">
-    <h3>📷 YOUR PHOTO GALLERY</h3>
-    <label class="file-label">＋ Choose Photos
-      <input id="photoFiles" type="file" accept="image/*" multiple>
-    </label>
-    <button id="removePhoto">Remove Current Photo</button>
-    <p style="color:#bcaebe;font:12px Arial,sans-serif;margin:10px 0 0">Select one or many photos from your phone. Use Previous / Next to change them manually.</p>
+  <section class="card">
+    <h2>💌 CREATE A PERSONALIZED WISH</h2>
+    <label for="relation">Who are you sending this wish to?</label>
+    <select id="relation">
+      <option value="friend">Friend</option>
+      <option value="girlfriend">Girlfriend</option>
+      <option value="wife">Wife</option>
+      <option value="mummy">Mummy</option>
+      <option value="brother">Brother</option>
+      <option value="olderbrother">Older Brother</option>
+      <option value="custom">Custom Relationship</option>
+    </select>
+    <div id="customWrap" class="hidden">
+      <label for="customRelation">Your relationship</label>
+      <input id="customRelation" placeholder="Example: Best Friend, Sister...">
+    </div>
+    <label for="receiver">Receiver's Name</label>
+    <input id="receiver" placeholder="Enter their name">
+    <label for="sender">Your Name</label>
+    <input id="sender" placeholder="Enter your name">
+    <label for="message">Personal Message</label>
+    <textarea id="message" placeholder="Write your own New Year wish..."></textarea>
+    <div class="actions">
+      <button id="makeWish" class="primary">✨ Create Wish</button>
+      <button id="randomWish">🎲 New Message</button>
+    </div>
   </section>
 
-  <section class="panel">
-    <h3>🎵 BACKGROUND MUSIC</h3>
-    <div class="music-row">
-      <label class="file-label">♪ Choose Music (MP3)
-        <input id="musicFile" type="file" accept="audio/*">
-      </label>
-      <button id="playMusic">▶ Play</button>
-      <button id="pauseMusic">Ⅱ Pause</button>
-    </div>
-    <div id="trackName" style="margin:10px 0">No music selected yet.</div>
-    <label for="volume" style="font:12px Arial,sans-serif;color:#d8c9da">Volume</label>
-    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.65">
-    <audio id="audio" loop></audio>
-
-    <div class="youtube-box">
-      <div class="demo-title">▶ YOUTUBE MUSIC SEARCH</div>
-      <p class="youtube-help">Search any song on YouTube. Open a result, copy its video link and paste it below to play it here.</p>
-      <input id="youtubeSearch" type="search" placeholder="Search song or artist name...">
-      <button type="button" class="primary" id="youtubeSearchButton">🔎 Search Songs on YouTube</button>
-
-      <p class="youtube-help" style="margin-top:15px">Paste a YouTube video link:</p>
-      <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
-      <div class="demo-actions">
-        <button type="button" class="primary" id="youtubeLoad">▶ Play YouTube Song</button>
-        <button type="button" id="youtubeClear">✕ Clear</button>
+  <section class="card">
+    <h2>🎁 YOUR PERSONAL SURPRISE</h2>
+    <div class="preview">
+      <div>
+        <h2 id="previewRelation">A SPECIAL WISH FOR YOU</h2>
+        <div id="previewName">Someone Special ❤️</div>
+        <div id="previewMessage">May your New Year be filled with happiness, love, peace and beautiful moments.</div>
+        <p id="previewFrom" style="color:#ffd477">With love ❤️</p>
+        <button class="primary" id="giftButton">🎁 Open Your Surprise</button>
+        <p id="giftMessage" class="hidden">✨ May 2027 bring you endless reasons to smile! ✨</p>
       </div>
-      <div id="youtubeStatus" class="youtube-help" style="margin-top:10px">No YouTube song loaded.</div>
-      <iframe id="youtubePlayer" class="youtube-player" title="YouTube Music Player"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen style="display:none"></iframe>
     </div>
-
   </section>
 
-  
-<section class="panel" style="text-align:center">
-  <div class="demo-title">⏳ NEW YEAR COUNTDOWN</div>
-  <div class="countdown-grid" id="newYearCountdown">
-    <div class="count-box"><strong id="days">---</strong><span>DAYS</span></div>
-    <div class="count-box"><strong id="hours">--</strong><span>HOURS</span></div>
-    <div class="count-box"><strong id="minutes">--</strong><span>MINUTES</span></div>
-    <div class="count-box"><strong id="seconds">--</strong><span>SECONDS</span></div>
-  </div>
-  <p class="demo-result" id="countdownMessage">Counting down to 2027…</p>
-</section>
+  <section class="card">
+    <h2>🎵 NEW YEAR MUSIC</h2>
+    <p class="music-note">Search any song on YouTube, copy its video link and paste it here. Press Play inside the player.</p>
+    <label for="songSearch">Search song or artist</label>
+    <input id="songSearch" placeholder="Example: Happy New Year song">
+    <button class="primary" id="searchSong">🔎 Search on YouTube</button>
+    <label for="songLink">Paste YouTube video link</label>
+    <input id="songLink" type="url" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="actions">
+      <button class="primary" id="loadSong">▶ Load Music</button>
+      <button id="clearSong">✕ Clear Music</button>
+    </div>
+    <div id="musicStatus" class="music-note">No song selected.</div>
+    <iframe id="musicPlayer" class="hidden" title="YouTube Music Player" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  </section>
 
-<section class="panel" style="text-align:center">
-  <div class="demo-title">🎁 A LITTLE SURPRISE</div>
-  <div class="gift" id="giftButton" role="button" tabindex="0">🎁</div>
-  <p class="demo-result" id="giftMessage">Tap the gift to open your surprise.</p>
-</section>
+  <section class="card">
+    <h2>📲 SHARE YOUR PERSONALIZED WISH</h2>
+    <p class="music-note">Create a unique link for each person and send it through WhatsApp.</p>
+    <div class="actions">
+      <button class="primary" id="generateLink">🔗 Generate Personal Link</button>
+      <button id="copyLink">📋 Copy Link</button>
+      <button id="whatsapp">💚 Share on WhatsApp</button>
+    </div>
+    <label for="shareLink">Your personalized link</label>
+    <input id="shareLink" readonly placeholder="Generate your personal link first">
+    <p class="music-note">Anyone with this link can open the greeting. No account or app installation is required.</p>
+  </section>
 
-<section class="panel" style="text-align:center">
-  <div class="demo-title">💌 NEW YEAR WISH GENERATOR</div>
-  <p class="demo-result" id="generatedWish">Press the button for a special wish.</p>
-  <button class="primary" id="wishButton">Generate a Wish ✨</button>
-</section>
-
-<section class="panel" style="text-align:center">
-  <div class="demo-title">🎆 FIREWORKS SHOW</div>
-  <p class="demo-result">Light up the sky with a celebration!</p>
-  <button class="primary" id="fireworksButton">Launch Fireworks 🎆</button>
-</section>
-
-<section class="panel" style="text-align:center">
-  <div class="demo-title">🖼️ MEMORY GALLERY SLIDESHOW</div>
-  <p class="demo-result" id="slideshowStatus">Choose photos above, then start your slideshow.</p>
-  <div class="demo-actions">
-    <button class="primary" id="slideshowButton">▶ Start Slideshow</button>
-    <button id="slideshowStop">Ⅱ Stop</button>
-  </div>
-</section>
-
-<section class="panel" style="text-align:center">
-  <div class="demo-title">🎵 MUSIC VISUALIZER</div>
-  <canvas id="visualizer" width="600" height="100"></canvas>
-  <p class="demo-result">Play your selected music to see the sound animation.</p>
-</section>
-
-<section class="panel" style="text-align:center">
-  <div class="demo-title">🔐 SECRET SURPRISE</div>
-  <p class="demo-result">A special hidden message is waiting for you.</p>
-  <button class="primary" id="secretButton">Unlock Secret Surprise 🔒</button>
-  <p class="demo-result" id="secretMessage"></p>
-</section>
-
-<section class="panel" style="text-align:center">
-  <div class="demo-title">🎊 CELEBRATION MODE</div>
-  <p class="demo-result">Make the New Year celebration even more colourful!</p>
-  <button class="primary" id="confettiButton">Celebrate Now 🎉</button>
-</section>
-
-<canvas id="fireworksCanvas"></canvas>
-
-  <p class="wish">May this year bring you endless happiness, peaceful days, unforgettable memories, and countless reasons to smile. ❤️</p>
-  <div style="color:var(--gold);font-size:22px">✦ ✧ ✦</div>
-  <footer>Made with ❤️ • New Year 2027 Surprise</footer>
+  <footer>Made with ❤️ • New Year 2027 • Spread happiness everywhere</footer>
 </main>
 
 <script>
-const PIN = "0617";
-const lock = document.getElementById("lock");
-const pin = document.getElementById("pin");
-const error = document.getElementById("error");
-function unlock(){
-  if(pin.value === PIN){
-    lock.classList.add("hidden");
-    startSparkles();
-  }else{
-    error.textContent = "Incorrect PIN. Try again.";
-    pin.value = "";
-    pin.focus();
+const $=id=>document.getElementById(id);
+const templates={
+ friend:"Dear {name}, may this New Year bring you amazing adventures, success, laughter and unforgettable memories. Thank you for being a wonderful friend. Happy New Year 2027! ❤️",
+ girlfriend:"My dear {name}, you make every moment more beautiful. May our bond grow stronger and may your year be full of love, happiness and dreams coming true. Happy New Year 2027! ❤️",
+ wife:"My love {name}, every year with you is a blessing. May our life be filled with more love, peace, laughter and beautiful memories. Happy New Year 2027! ❤️",
+ mummy:"Dear Mummy {name}, thank you for your endless love, care and blessings. May you always stay happy, healthy and peaceful. Happy New Year 2027! ❤️",
+ brother:"Dear {name}, wishing you success, courage, happiness and new opportunities this year. Keep shining, brother. Happy New Year 2027! ❤️",
+ olderbrother:"Dear Big Brother {name}, thank you for your guidance, support and care. May 2027 bring you great success, good health and happiness. Happy New Year! ❤️",
+ custom:"Dear {name}, wishing you a beautiful year full of happiness, peace, success and unforgettable memories. Happy New Year 2027! ❤️"
+};
+const relationNames={friend:"MY DEAR FRIEND",girlfriend:"MY SPECIAL PERSON",wife:"MY LOVE",mummy:"MY DEAREST MUMMY",brother:"MY BROTHER",olderbrother:"MY RESPECTED BIG BROTHER",custom:"A SPECIAL WISH FOR YOU"};
+let generatedUrl="";
+function relation(){return $("relation").value}
+function messageFor(type,name){
+ return (templates[type]||templates.custom).replaceAll("{name}",name||"you");
+}
+function render(){
+ const type=relation(),name=$("receiver").value.trim()||"Someone Special";
+ const sender=$("sender").value.trim()||"With love";
+ const custom=$("customRelation").value.trim();
+ $("customWrap").classList.toggle("hidden",type!=="custom");
+ $("previewRelation").textContent=type==="custom"&&custom?custom.toUpperCase():relationNames[type];
+ $("previewName").textContent=name+" ❤️";
+ $("previewMessage").textContent=$("message").value.trim()||messageFor(type,name);
+ $("previewFrom").textContent="With love, "+sender+" ❤️";
+}
+$("relation").addEventListener("change",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+["receiver","sender","message","customRelation"].forEach(id=>$(id).addEventListener("input",render));
+$("makeWish").addEventListener("click",()=>{
+ if(!$("receiver").value.trim()){alert("Please enter the receiver's name.");$("receiver").focus();return}
+ if(!$("message").value.trim())$("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("randomWish").addEventListener("click",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("giftButton").addEventListener("click",()=>{
+ $("giftMessage").classList.remove("hidden");
+ $("giftButton").textContent="❤️ Surprise Opened";
+ fireworks();
+});
+function getVideoId(value){
+ try{
+  const u=new URL(value.trim()),host=u.hostname.toLowerCase().replace(/^www\./,"");
+  if(host==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;
+  if(["youtube.com","m.youtube.com","music.youtube.com"].includes(host)){
+   if(u.pathname==="/watch")return u.searchParams.get("v");
+   const parts=u.pathname.split("/").filter(Boolean);
+   if(["embed","shorts","live"].includes(parts[0]))return parts[1]||null;
   }
+ }catch(e){}
+ return null;
 }
-document.getElementById("unlock").addEventListener("click",unlock);
-pin.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
-
-function authorizeMediaChange(){
-  const entered = window.prompt("Enter password to change Photo or Music:");
-  if(entered !== "2058"){
-    alert("Incorrect password. Change cancelled.");
-    return false;
-  }
-  return true;
-}
-
-let photos = [];
-let current = 0;
-let currentUrl = null;
-const photo = document.getElementById("photo");
-const empty = document.getElementById("empty");
-const counter = document.getElementById("counter");
-const photoFiles = document.getElementById("photoFiles");
-
-function showPhoto(){
-  if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
-  if(!photos.length){
-    photo.style.display="none";empty.style.display="block";
-    counter.textContent="0 / 0";
-    document.getElementById("photoCaption").textContent="Every picture tells a beautiful story.";
-    return;
-  }
-  current=(current+photos.length)%photos.length;
-  currentUrl=URL.createObjectURL(photos[current]);
-  photo.src=currentUrl;photo.style.display="block";empty.style.display="none";
-  counter.textContent=(current+1)+" / "+photos.length;
-  document.getElementById("photoCaption").textContent=photos[current].name.replace(/\.[^.]+$/,"");
-}
-photoFiles.addEventListener("change",e=>{
-  if(!e.target.files || !e.target.files.length)return;
-  if(!authorizeMediaChange()){e.target.value="";return;}
-  const added=Array.from(e.target.files||[]).filter(f=>f.type.startsWith("image/"));
-  photos=photos.concat(added);current=photos.length-added.length;showPhoto();photoFiles.value="";
+$("searchSong").addEventListener("click",()=>{
+ const q=$("songSearch").value.trim();
+ if(!q){$("musicStatus").textContent="Enter a song name first.";return}
+ window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q),"_blank","noopener");
+ $("musicStatus").textContent="YouTube search opened. Copy a video link and paste it above.";
 });
-document.getElementById("prev").addEventListener("click",()=>{if(photos.length){current--;showPhoto()}});
-document.getElementById("next").addEventListener("click",()=>{if(photos.length){current++;showPhoto()}});
-document.getElementById("removePhoto").addEventListener("click",()=>{
-  if(!photos.length)return;
-  if(!authorizeMediaChange())return;
-  photos.splice(current,1);if(current>=photos.length)current=0;showPhoto();
+$("loadSong").addEventListener("click",()=>{
+ const id=getVideoId($("songLink").value);
+ if(!id||!/^[\w-]{11}$/.test(id)){$("musicStatus").textContent="Please enter a valid YouTube video link.";return}
+ $("musicPlayer").src="https://www.youtube-nocookie.com/embed/"+id+"?playsinline=1&rel=0";
+ $("musicPlayer").classList.remove("hidden");
+ $("musicStatus").textContent="Song loaded. Press Play in the YouTube player.";
 });
-
-const audio=document.getElementById("audio");
-const musicFile=document.getElementById("musicFile");
-let musicUrl=null;
-musicFile.addEventListener("change",e=>{
-  const file=e.target.files[0];if(!file)return;
-  if(!authorizeMediaChange()){e.target.value="";return;}
-  if(musicUrl)URL.revokeObjectURL(musicUrl);
-  musicUrl=URL.createObjectURL(file);audio.src=musicUrl;audio.volume=Number(document.getElementById("volume").value);
-  document.getElementById("trackName").textContent="Selected: "+file.name;
-  audio.play().catch(()=>{document.getElementById("trackName").textContent="Selected: "+file.name+" — press Play to start."});
-  musicFile.value="";
+$("clearSong").addEventListener("click",()=>{
+ $("musicPlayer").src="about:blank";$("musicPlayer").classList.add("hidden");
+ $("songLink").value="";$("musicStatus").textContent="Music cleared.";
 });
-document.getElementById("playMusic").addEventListener("click",()=>{
-  if(!audio.src){document.getElementById("trackName").textContent="First choose an audio file.";return}
-  audio.play().catch(()=>{document.getElementById("trackName").textContent="Tap Play again to start music."});
+function buildLink(){
+ const name=$("receiver").value.trim(),sender=$("sender").value.trim();
+ if(!name){alert("Please enter the receiver's name.");$("receiver").focus();return ""}
+ const u=new URL(location.href);
+ u.search="";
+ u.searchParams.set("to",name);
+ u.searchParams.set("from",sender);
+ u.searchParams.set("type",relation());
+ u.searchParams.set("message",$("message").value.trim()||messageFor(relation(),name));
+ if(relation()==="custom")u.searchParams.set("custom",$("customRelation").value.trim());
+ const songId=getVideoId($("songLink").value);
+ if(songId)u.searchParams.set("song",songId);
+ generatedUrl=u.toString();
+ $("shareLink").value=generatedUrl;
+ return generatedUrl;
+}
+$("generateLink").addEventListener("click",buildLink);
+$("copyLink").addEventListener("click",async()=>{
+ const link=$("shareLink").value||buildLink();if(!link)return;
+ try{await navigator.clipboard.writeText(link);alert("Personalized link copied!")}
+ catch(e){$("shareLink").focus();$("shareLink").select();alert("Select and copy your link.")}
 });
-document.getElementById("pauseMusic").addEventListener("click",()=>audio.pause());
-document.getElementById("volume").addEventListener("input",e=>audio.volume=Number(e.target.value));
-
-function startSparkles(){
-  setInterval(()=>{
-    const s=document.createElement("span");s.className="spark";
-    s.textContent=["✦","✧","❄","•"][Math.floor(Math.random()*4)];
-    s.style.left=Math.random()*100+"vw";s.style.animationDuration=(4+Math.random()*5)+"s";
-    s.style.fontSize=(10+Math.random()*16)+"px";document.body.appendChild(s);
-    setTimeout(()=>s.remove(),9500);
-  },450);
-}
-
-// LIVE COUNTDOWN: local browser time, January 1, 2027
-function updateCountdown(){
-  const target = new Date(2027,0,1,0,0,0).getTime();
-  const remaining = Math.max(0,target-Date.now());
-  const day = Math.floor(remaining/86400000);
-  const hour = Math.floor((remaining%86400000)/3600000);
-  const minute = Math.floor((remaining%3600000)/60000);
-  const second = Math.floor((remaining%60000)/1000);
-  document.getElementById("days").textContent=day;
-  document.getElementById("hours").textContent=String(hour).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(minute).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(second).padStart(2,"0");
-  if(remaining===0)document.getElementById("countdownMessage").textContent="🎉 HAPPY NEW YEAR 2027!";
-}
-updateCountdown();
-setInterval(updateCountdown,1000);
-
-// ANIMATED GIFT
-function openGift(){
-  const box=document.getElementById("giftButton");
-  box.textContent="🎉";
-  document.getElementById("giftMessage").textContent=
-    "May your 2027 be filled with love, success, good health and beautiful memories. You deserve happiness! ❤️";
-  confettiBurst();
-}
-document.getElementById("giftButton").addEventListener("click",openGift);
-document.getElementById("giftButton").addEventListener("keydown",e=>{
-  if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift()}
+$("whatsapp").addEventListener("click",()=>{
+ const link=$("shareLink").value||buildLink();if(!link)return;
+ const name=$("receiver").value.trim();
+ const text="A special New Year 2027 surprise for you, "+name+"! ❤️ Open your personal wish here: "+link;
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
 });
-
-// WISH GENERATOR
-const wishes=[
-  "May every new day bring you hope, courage and happiness. ❤️",
-  "May your dreams grow bigger and your worries become smaller in 2027. ✨",
-  "Wishing you peace, success, good health and unforgettable memories. 💖",
-  "May your life shine brighter than the fireworks this New Year. 🎆",
-  "A fresh beginning, a stronger heart and countless reasons to smile. 🌸",
-  "May 2027 open beautiful doors and bring wonderful opportunities. 🌟"
-];
-document.getElementById("wishButton").addEventListener("click",()=>{
-  const w=wishes[Math.floor(Math.random()*wishes.length)];
-  document.getElementById("generatedWish").textContent=w;
-});
-
-// FIREWORKS
-const fwCanvas=document.getElementById("fireworksCanvas");
-const fwCtx=fwCanvas.getContext("2d");
-let fwParticles=[];
-function resizeFireworks(){
-  fwCanvas.width=window.innerWidth;
-  fwCanvas.height=window.innerHeight;
+function loadPersonalLink(){
+ const q=new URLSearchParams(location.search),name=q.get("to");
+ if(!name)return;
+ const type=templates[q.get("type")]?q.get("type"):"custom";
+ $("receiver").value=name;$("sender").value=q.get("from")||"";
+ $("relation").value=type;
+ $("customRelation").value=q.get("custom")||"";
+ $("message").value=q.get("message")||messageFor(type,name);
+ render();
+ $("makeWish").textContent="✨ Wish Ready";
+ const song=q.get("song");
+ if(song&&/^[\w-]{11}$/.test(song)){
+  $("songLink").value="https://www.youtube.com/watch?v="+song;
+  $("musicPlayer").src="https://www.youtube-nocookie.com/embed/"+song+"?playsinline=1&rel=0";
+  $("musicPlayer").classList.remove("hidden");
+  $("musicStatus").textContent="A song was included with this wish. Press Play.";
+ }
 }
-resizeFireworks();
-window.addEventListener("resize",resizeFireworks);
-
-function launchFireworks(){
-  const x=Math.random()*fwCanvas.width;
-  const y=80+Math.random()*fwCanvas.height*.55;
-  const hue=Math.random()*360;
-  for(let i=0;i<65;i++){
-    const angle=Math.PI*2*i/65;
-    const speed=1.5+Math.random()*4;
-    fwParticles.push({
-      x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
-      life:65+Math.random()*25,hue
-    });
-  }
+function countdown(){
+ const target=new Date("2027-01-01T00:00:00").getTime(),now=Date.now();
+ let d=Math.max(0,target-now);
+ $("days").textContent=Math.floor(d/86400000);
+ $("hours").textContent=Math.floor(d%86400000/3600000);
+ $("minutes").textContent=Math.floor(d%3600000/60000);
+ $("seconds").textContent=Math.floor(d%60000/1000);
 }
-function animateFireworks(){
-  fwCtx.clearRect(0,0,fwCanvas.width,fwCanvas.height);
-  fwParticles=fwParticles.filter(p=>p.life>0);
-  fwParticles.forEach(p=>{
-    p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
-    fwCtx.fillStyle=`hsla(${p.hue},100%,65%,${p.life/90})`;
-    fwCtx.beginPath();fwCtx.arc(p.x,p.y,2.3,0,Math.PI*2);fwCtx.fill();
-  });
-  requestAnimationFrame(animateFireworks);
+function fireworks(){
+ for(let i=0;i<35;i++){
+  const s=document.createElement("span");s.className="spark";
+  s.textContent=["✦","✧","✨","❄"][Math.floor(Math.random()*4)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(3+Math.random()*4)+"s";
+  s.style.fontSize=(12+Math.random()*18)+"px";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),7500);
+ }
 }
-animateFireworks();
-document.getElementById("fireworksButton").addEventListener("click",()=>{
-  launchFireworks();setTimeout(launchFireworks,450);setTimeout(launchFireworks,900);
-});
-
-// MEMORY GALLERY SLIDESHOW
-let slideshowTimer=null;
-const slideshowButton=document.getElementById("slideshowButton");
-function stopSlideshow(){
-  if(slideshowTimer)clearInterval(slideshowTimer);
-  slideshowTimer=null;
-  slideshowButton.textContent="▶ Start Slideshow";
-  document.getElementById("slideshowStatus").textContent="Slideshow stopped.";
-}
-slideshowButton.addEventListener("click",()=>{
-  if(!photos.length){
-    document.getElementById("slideshowStatus").textContent="Please choose photos in Your Photo Gallery first.";
-    return;
-  }
-  if(slideshowTimer)return;
-  slideshowTimer=setInterval(()=>{
-    current++;showPhoto();
-  },3000);
-  slideshowButton.textContent="▶ Slideshow Running";
-  document.getElementById("slideshowStatus").textContent="Your memories are playing automatically.";
-});
-document.getElementById("slideshowStop").addEventListener("click",stopSlideshow);
-
-// MUSIC VISUALIZER
-const visualCanvas=document.getElementById("visualizer");
-const visualCtx=visualCanvas.getContext("2d");
-let audioContext=null,analyser=null,sourceNode=null,visualFrame=null;
-function startVisualizer(){
-  try{
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx)return;
-    if(!audioContext){
-      audioContext=new AudioCtx();
-      analyser=audioContext.createAnalyser();
-      analyser.fftSize=128;
-      sourceNode=audioContext.createMediaElementSource(audio);
-      sourceNode.connect(analyser);
-      analyser.connect(audioContext.destination);
-    }
-    if(audioContext.state==="suspended")audioContext.resume();
-    if(visualFrame)cancelAnimationFrame(visualFrame);
-    drawVisualizer();
-  }catch(err){
-    console.log("Visualizer unavailable:",err);
-  }
-}
-function drawVisualizer(){
-  const data=new Uint8Array(analyser.frequencyBinCount);
-  function draw(){
-    if(audio.paused){visualCtx.clearRect(0,0,visualCanvas.width,visualCanvas.height);visualFrame=null;return}
-    analyser.getByteFrequencyData(data);
-    visualCtx.clearRect(0,0,visualCanvas.width,visualCanvas.height);
-    const barWidth=visualCanvas.width/data.length;
-    data.forEach((value,i)=>{
-      const h=(value/255)*visualCanvas.height;
-      const gradient=visualCtx.createLinearGradient(0,visualCanvas.height-h,0,visualCanvas.height);
-      gradient.addColorStop(0,"#ffd36a");
-      gradient.addColorStop(1,"#ff6f9f");
-      visualCtx.fillStyle=gradient;
-      visualCtx.fillRect(i*barWidth+2,visualCanvas.height-h,Math.max(2,barWidth-4),h);
-    });
-    visualFrame=requestAnimationFrame(draw);
-  }
-  draw();
-}
-audio.addEventListener("play",startVisualizer);
-
-// SECRET SURPRISE: demo code is 2027
-document.getElementById("secretButton").addEventListener("click",()=>{
-  const code=window.prompt("Enter the secret surprise code:");
-  if(code===null)return;
-  if(code==="2027"){
-    document.getElementById("secretMessage").textContent=
-      "🌟 You are the reason this surprise is special. May your year be magical! ❤️";
-    confettiBurst();
-  }else{
-    document.getElementById("secretMessage").textContent="Incorrect code. Try again!";
-  }
-});
-
-// CONFETTI CELEBRATION
-function confettiBurst(){
-  const symbols=["🎉","✨","🎊","💖","🌟","🥳"];
-  for(let i=0;i<65;i++){
-    const piece=document.createElement("span");
-    piece.className="confetti";
-    piece.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    piece.style.left=Math.random()*100+"vw";
-    piece.style.fontSize=(14+Math.random()*18)+"px";
-    piece.style.animationDuration=(2.5+Math.random()*3)+"s";
-    document.body.appendChild(piece);
-    setTimeout(()=>piece.remove(),6000);
-  }
-}
-document.getElementById("confettiButton").addEventListener("click",confettiBurst);
-
-
-// YOUTUBE MUSIC SEARCH - No API key required
-const youtubeSearch=document.getElementById("youtubeSearch");
-const youtubeUrl=document.getElementById("youtubeUrl");
-const youtubePlayer=document.getElementById("youtubePlayer");
-const youtubeStatus=document.getElementById("youtubeStatus");
-
-document.getElementById("youtubeSearchButton").addEventListener("click",()=>{
-  const q=youtubeSearch.value.trim();
-  if(!q){
-    youtubeStatus.textContent="Please enter a song or artist name first.";
-    return;
-  }
-  const searchUrl="https://www.youtube.com/results?search_query="+encodeURIComponent(q);
-  window.open(searchUrl,"_blank","noopener");
-  youtubeStatus.textContent="YouTube search opened. Copy a video's link and paste it below.";
-});
-
-function getYouTubeId(value){
-  try{
-    const u=new URL(value.trim());
-    const host=u.hostname.toLowerCase().replace(/^www\./,"");
-    if(host==="youtu.be"){
-      return u.pathname.split("/").filter(Boolean)[0]||null;
-    }
-    if(host==="youtube.com"||host==="m.youtube.com"||host==="music.youtube.com"){
-      if(u.pathname==="/watch")return u.searchParams.get("v");
-      const parts=u.pathname.split("/").filter(Boolean);
-      if(["embed","shorts","live"].includes(parts[0]))return parts[1]||null;
-    }
-  }catch(e){}
-  return null;
-}
-
-document.getElementById("youtubeLoad").addEventListener("click",()=>{
-  const link=youtubeUrl.value.trim();
-  const id=getYouTubeId(link);
-  if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id)){
-    youtubeStatus.textContent="Invalid YouTube video link. Please paste a normal video link.";
-    return;
-  }
-  youtubePlayer.src="https://www.youtube-nocookie.com/embed/"+id+"?playsinline=1&rel=0";
-  youtubePlayer.style.display="block";
-  youtubeStatus.textContent="YouTube video loaded. Press Play inside the player.";
-});
-
-document.getElementById("youtubeClear").addEventListener("click",()=>{
-  youtubePlayer.src="about:blank";
-  youtubePlayer.style.display="none";
-  youtubeUrl.value="";
-  youtubeStatus.textContent="YouTube player cleared.";
-});
-
+setInterval(fireworks,1800);
+setInterval(countdown,1000);
+countdown();render();loadPersonalLink();
 </script>
 </body>
 </html>
