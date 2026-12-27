@@ -125,6 +125,15 @@ function unlock(){
 document.getElementById("unlock").addEventListener("click",unlock);
 pin.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
 
+function authorizeMediaChange(){
+  const entered = window.prompt("Enter password to change Photo or Music:");
+  if(entered !== "2058"){
+    alert("Incorrect password. Change cancelled.");
+    return false;
+  }
+  return true;
+}
+
 let photos = [];
 let current = 0;
 let currentUrl = null;
@@ -148,6 +157,8 @@ function showPhoto(){
   document.getElementById("photoCaption").textContent=photos[current].name.replace(/\.[^.]+$/,"");
 }
 photoFiles.addEventListener("change",e=>{
+  if(!e.target.files || !e.target.files.length)return;
+  if(!authorizeMediaChange()){e.target.value="";return;}
   const added=Array.from(e.target.files||[]).filter(f=>f.type.startsWith("image/"));
   photos=photos.concat(added);current=photos.length-added.length;showPhoto();photoFiles.value="";
 });
@@ -155,6 +166,7 @@ document.getElementById("prev").addEventListener("click",()=>{if(photos.length){
 document.getElementById("next").addEventListener("click",()=>{if(photos.length){current++;showPhoto()}});
 document.getElementById("removePhoto").addEventListener("click",()=>{
   if(!photos.length)return;
+  if(!authorizeMediaChange())return;
   photos.splice(current,1);if(current>=photos.length)current=0;showPhoto();
 });
 
@@ -163,6 +175,7 @@ const musicFile=document.getElementById("musicFile");
 let musicUrl=null;
 musicFile.addEventListener("change",e=>{
   const file=e.target.files[0];if(!file)return;
+  if(!authorizeMediaChange()){e.target.value="";return;}
   if(musicUrl)URL.revokeObjectURL(musicUrl);
   musicUrl=URL.createObjectURL(file);audio.src=musicUrl;audio.volume=Number(document.getElementById("volume").value);
   document.getElementById("trackName").textContent="Selected: "+file.name;
