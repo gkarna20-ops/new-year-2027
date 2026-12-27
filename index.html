@@ -44,6 +44,22 @@ footer{color:#a997ae;font:12px Arial,sans-serif;margin-top:35px}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
 .hidden{display:none!important}
 @media(max-width:480px){main{padding-top:22px}.panel{padding:14px}.controls button{padding:10px 13px}}
+
+/* NEW YEAR DEMO FEATURES */
+.demo-title{color:var(--gold);font:700 14px Arial,sans-serif;letter-spacing:2px;margin-bottom:12px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count-box{background:#ffffff12;border:1px solid #ffffff25;border-radius:13px;padding:13px 4px}
+.count-box strong{display:block;color:var(--gold);font:700 clamp(22px,6vw,34px) Arial}
+.count-box span{font:10px Arial;color:#e8d8e8}
+.demo-result{color:#f8e9ef;line-height:1.6;margin:14px 0;min-height:25px}
+.gift{font-size:75px;cursor:pointer;display:inline-block;transition:transform .3s}
+.gift:hover{transform:scale(1.12) rotate(-8deg)}
+.demo-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+#visualizer{width:100%;height:90px;background:#100b18;border-radius:12px;border:1px solid #ffffff22}
+#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.confetti{position:fixed;top:-20px;z-index:40;pointer-events:none;animation:confettiFall linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(900deg);opacity:0}}
+
 </style>
 </head>
 <body>
@@ -101,6 +117,66 @@ footer{color:#a997ae;font:12px Arial,sans-serif;margin-top:35px}
     <input id="volume" type="range" min="0" max="1" step="0.01" value="0.65">
     <audio id="audio" loop></audio>
   </section>
+
+  
+<section class="panel" style="text-align:center">
+  <div class="demo-title">⏳ NEW YEAR COUNTDOWN</div>
+  <div class="countdown-grid" id="newYearCountdown">
+    <div class="count-box"><strong id="days">---</strong><span>DAYS</span></div>
+    <div class="count-box"><strong id="hours">--</strong><span>HOURS</span></div>
+    <div class="count-box"><strong id="minutes">--</strong><span>MINUTES</span></div>
+    <div class="count-box"><strong id="seconds">--</strong><span>SECONDS</span></div>
+  </div>
+  <p class="demo-result" id="countdownMessage">Counting down to 2027…</p>
+</section>
+
+<section class="panel" style="text-align:center">
+  <div class="demo-title">🎁 A LITTLE SURPRISE</div>
+  <div class="gift" id="giftButton" role="button" tabindex="0">🎁</div>
+  <p class="demo-result" id="giftMessage">Tap the gift to open your surprise.</p>
+</section>
+
+<section class="panel" style="text-align:center">
+  <div class="demo-title">💌 NEW YEAR WISH GENERATOR</div>
+  <p class="demo-result" id="generatedWish">Press the button for a special wish.</p>
+  <button class="primary" id="wishButton">Generate a Wish ✨</button>
+</section>
+
+<section class="panel" style="text-align:center">
+  <div class="demo-title">🎆 FIREWORKS SHOW</div>
+  <p class="demo-result">Light up the sky with a celebration!</p>
+  <button class="primary" id="fireworksButton">Launch Fireworks 🎆</button>
+</section>
+
+<section class="panel" style="text-align:center">
+  <div class="demo-title">🖼️ MEMORY GALLERY SLIDESHOW</div>
+  <p class="demo-result" id="slideshowStatus">Choose photos above, then start your slideshow.</p>
+  <div class="demo-actions">
+    <button class="primary" id="slideshowButton">▶ Start Slideshow</button>
+    <button id="slideshowStop">Ⅱ Stop</button>
+  </div>
+</section>
+
+<section class="panel" style="text-align:center">
+  <div class="demo-title">🎵 MUSIC VISUALIZER</div>
+  <canvas id="visualizer" width="600" height="100"></canvas>
+  <p class="demo-result">Play your selected music to see the sound animation.</p>
+</section>
+
+<section class="panel" style="text-align:center">
+  <div class="demo-title">🔐 SECRET SURPRISE</div>
+  <p class="demo-result">A special hidden message is waiting for you.</p>
+  <button class="primary" id="secretButton">Unlock Secret Surprise 🔒</button>
+  <p class="demo-result" id="secretMessage"></p>
+</section>
+
+<section class="panel" style="text-align:center">
+  <div class="demo-title">🎊 CELEBRATION MODE</div>
+  <p class="demo-result">Make the New Year celebration even more colourful!</p>
+  <button class="primary" id="confettiButton">Celebrate Now 🎉</button>
+</section>
+
+<canvas id="fireworksCanvas"></canvas>
 
   <p class="wish">May this year bring you endless happiness, peaceful days, unforgettable memories, and countless reasons to smile. ❤️</p>
   <div style="color:var(--gold);font-size:22px">✦ ✧ ✦</div>
@@ -198,6 +274,186 @@ function startSparkles(){
     setTimeout(()=>s.remove(),9500);
   },450);
 }
+
+// LIVE COUNTDOWN: local browser time, January 1, 2027
+function updateCountdown(){
+  const target = new Date(2027,0,1,0,0,0).getTime();
+  const remaining = Math.max(0,target-Date.now());
+  const day = Math.floor(remaining/86400000);
+  const hour = Math.floor((remaining%86400000)/3600000);
+  const minute = Math.floor((remaining%3600000)/60000);
+  const second = Math.floor((remaining%60000)/1000);
+  document.getElementById("days").textContent=day;
+  document.getElementById("hours").textContent=String(hour).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(minute).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(second).padStart(2,"0");
+  if(remaining===0)document.getElementById("countdownMessage").textContent="🎉 HAPPY NEW YEAR 2027!";
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// ANIMATED GIFT
+function openGift(){
+  const box=document.getElementById("giftButton");
+  box.textContent="🎉";
+  document.getElementById("giftMessage").textContent=
+    "May your 2027 be filled with love, success, good health and beautiful memories. You deserve happiness! ❤️";
+  confettiBurst();
+}
+document.getElementById("giftButton").addEventListener("click",openGift);
+document.getElementById("giftButton").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift()}
+});
+
+// WISH GENERATOR
+const wishes=[
+  "May every new day bring you hope, courage and happiness. ❤️",
+  "May your dreams grow bigger and your worries become smaller in 2027. ✨",
+  "Wishing you peace, success, good health and unforgettable memories. 💖",
+  "May your life shine brighter than the fireworks this New Year. 🎆",
+  "A fresh beginning, a stronger heart and countless reasons to smile. 🌸",
+  "May 2027 open beautiful doors and bring wonderful opportunities. 🌟"
+];
+document.getElementById("wishButton").addEventListener("click",()=>{
+  const w=wishes[Math.floor(Math.random()*wishes.length)];
+  document.getElementById("generatedWish").textContent=w;
+});
+
+// FIREWORKS
+const fwCanvas=document.getElementById("fireworksCanvas");
+const fwCtx=fwCanvas.getContext("2d");
+let fwParticles=[];
+function resizeFireworks(){
+  fwCanvas.width=window.innerWidth;
+  fwCanvas.height=window.innerHeight;
+}
+resizeFireworks();
+window.addEventListener("resize",resizeFireworks);
+
+function launchFireworks(){
+  const x=Math.random()*fwCanvas.width;
+  const y=80+Math.random()*fwCanvas.height*.55;
+  const hue=Math.random()*360;
+  for(let i=0;i<65;i++){
+    const angle=Math.PI*2*i/65;
+    const speed=1.5+Math.random()*4;
+    fwParticles.push({
+      x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+      life:65+Math.random()*25,hue
+    });
+  }
+}
+function animateFireworks(){
+  fwCtx.clearRect(0,0,fwCanvas.width,fwCanvas.height);
+  fwParticles=fwParticles.filter(p=>p.life>0);
+  fwParticles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
+    fwCtx.fillStyle=`hsla(${p.hue},100%,65%,${p.life/90})`;
+    fwCtx.beginPath();fwCtx.arc(p.x,p.y,2.3,0,Math.PI*2);fwCtx.fill();
+  });
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+document.getElementById("fireworksButton").addEventListener("click",()=>{
+  launchFireworks();setTimeout(launchFireworks,450);setTimeout(launchFireworks,900);
+});
+
+// MEMORY GALLERY SLIDESHOW
+let slideshowTimer=null;
+const slideshowButton=document.getElementById("slideshowButton");
+function stopSlideshow(){
+  if(slideshowTimer)clearInterval(slideshowTimer);
+  slideshowTimer=null;
+  slideshowButton.textContent="▶ Start Slideshow";
+  document.getElementById("slideshowStatus").textContent="Slideshow stopped.";
+}
+slideshowButton.addEventListener("click",()=>{
+  if(!photos.length){
+    document.getElementById("slideshowStatus").textContent="Please choose photos in Your Photo Gallery first.";
+    return;
+  }
+  if(slideshowTimer)return;
+  slideshowTimer=setInterval(()=>{
+    current++;showPhoto();
+  },3000);
+  slideshowButton.textContent="▶ Slideshow Running";
+  document.getElementById("slideshowStatus").textContent="Your memories are playing automatically.";
+});
+document.getElementById("slideshowStop").addEventListener("click",stopSlideshow);
+
+// MUSIC VISUALIZER
+const visualCanvas=document.getElementById("visualizer");
+const visualCtx=visualCanvas.getContext("2d");
+let audioContext=null,analyser=null,sourceNode=null,visualFrame=null;
+function startVisualizer(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    if(!audioContext){
+      audioContext=new AudioCtx();
+      analyser=audioContext.createAnalyser();
+      analyser.fftSize=128;
+      sourceNode=audioContext.createMediaElementSource(audio);
+      sourceNode.connect(analyser);
+      analyser.connect(audioContext.destination);
+    }
+    if(audioContext.state==="suspended")audioContext.resume();
+    if(visualFrame)cancelAnimationFrame(visualFrame);
+    drawVisualizer();
+  }catch(err){
+    console.log("Visualizer unavailable:",err);
+  }
+}
+function drawVisualizer(){
+  const data=new Uint8Array(analyser.frequencyBinCount);
+  function draw(){
+    if(audio.paused){visualCtx.clearRect(0,0,visualCanvas.width,visualCanvas.height);visualFrame=null;return}
+    analyser.getByteFrequencyData(data);
+    visualCtx.clearRect(0,0,visualCanvas.width,visualCanvas.height);
+    const barWidth=visualCanvas.width/data.length;
+    data.forEach((value,i)=>{
+      const h=(value/255)*visualCanvas.height;
+      const gradient=visualCtx.createLinearGradient(0,visualCanvas.height-h,0,visualCanvas.height);
+      gradient.addColorStop(0,"#ffd36a");
+      gradient.addColorStop(1,"#ff6f9f");
+      visualCtx.fillStyle=gradient;
+      visualCtx.fillRect(i*barWidth+2,visualCanvas.height-h,Math.max(2,barWidth-4),h);
+    });
+    visualFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+audio.addEventListener("play",startVisualizer);
+
+// SECRET SURPRISE: demo code is 2027
+document.getElementById("secretButton").addEventListener("click",()=>{
+  const code=window.prompt("Enter the secret surprise code:");
+  if(code===null)return;
+  if(code==="2027"){
+    document.getElementById("secretMessage").textContent=
+      "🌟 You are the reason this surprise is special. May your year be magical! ❤️";
+    confettiBurst();
+  }else{
+    document.getElementById("secretMessage").textContent="Incorrect code. Try again!";
+  }
+});
+
+// CONFETTI CELEBRATION
+function confettiBurst(){
+  const symbols=["🎉","✨","🎊","💖","🌟","🥳"];
+  for(let i=0;i<65;i++){
+    const piece=document.createElement("span");
+    piece.className="confetti";
+    piece.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    piece.style.left=Math.random()*100+"vw";
+    piece.style.fontSize=(14+Math.random()*18)+"px";
+    piece.style.animationDuration=(2.5+Math.random()*3)+"s";
+    document.body.appendChild(piece);
+    setTimeout(()=>piece.remove(),6000);
+  }
+}
+document.getElementById("confettiButton").addEventListener("click",confettiBurst);
+
 </script>
 </body>
 </html>
