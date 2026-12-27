@@ -77,6 +77,38 @@ footer{text-align:center;color:#a997ae;font:12px Arial;margin-top:35px}
       <option value="olderbrother">Older Brother</option>
       <option value="custom">Custom Relationship</option>
     </select>
+
+    <label for="occasion">Choose Greeting Occasion</label>
+    <select id="occasion">
+      <option value="newyear">🎆 New Year</option>
+      <option value="birthday">🎂 Birthday</option>
+      <option value="anniversary">💍 Anniversary</option>
+      <option value="love">❤️ Love & Romance</option>
+      <option value="friendship">🎉 Friendship</option>
+      <option value="festival">🪔 Festival</option>
+      <option value="congratulations">🏆 Congratulations</option>
+      <option value="custom">✨ Custom Occasion</option>
+    </select>
+
+    <div id="festivalWrap" class="hidden">
+      <label for="festivalName">Select Festival</label>
+      <select id="festivalName">
+        <option value="Dashain">Dashain</option>
+        <option value="Tihar">Tihar</option>
+        <option value="Holi">Holi</option>
+        <option value="Chhath">Chhath</option>
+        <option value="Teej">Teej</option>
+        <option value="Christmas">Christmas</option>
+        <option value="Eid">Eid</option>
+        <option value="Other Festival">Other Festival</option>
+      </select>
+    </div>
+
+    <div id="occasionCustomWrap" class="hidden">
+      <label for="customOccasion">Your Occasion</label>
+      <input id="customOccasion" placeholder="Example: Graduation, Promotion...">
+    </div>
+
     <div id="customWrap" class="hidden">
       <label for="customRelation">Your relationship</label>
       <input id="customRelation" placeholder="Example: Best Friend, Sister...">
@@ -86,7 +118,7 @@ footer{text-align:center;color:#a997ae;font:12px Arial;margin-top:35px}
     <label for="sender">Your Name</label>
     <input id="sender" placeholder="Enter your name">
     <label for="message">Personal Message</label>
-    <textarea id="message" placeholder="Write your own New Year wish..."></textarea>
+    <textarea id="message" placeholder="Write your personal greeting..."></textarea>
     <div class="actions">
       <button id="makeWish" class="primary">✨ Create Wish</button>
       <button id="randomWish">🎲 New Message</button>
@@ -156,21 +188,66 @@ const templates={
 const relationNames={friend:"MY DEAR FRIEND",girlfriend:"MY SPECIAL PERSON",wife:"MY LOVE",mummy:"MY DEAREST MUMMY",brother:"MY BROTHER",olderbrother:"MY RESPECTED BIG BROTHER",custom:"A SPECIAL WISH FOR YOU"};
 let generatedUrl="";
 function relation(){return $("relation").value}
-function messageFor(type,name){
- return (templates[type]||templates.custom).replaceAll("{name}",name||"you");
+const occasionNames={
+ newyear:"HAPPY NEW YEAR 🎆",
+ birthday:"HAPPY BIRTHDAY 🎂",
+ anniversary:"HAPPY ANNIVERSARY 💍",
+ love:"A MESSAGE FROM THE HEART ❤️",
+ friendship:"FRIENDSHIP FOREVER 🎉",
+ festival:"FESTIVAL GREETINGS 🪔",
+ congratulations:"CONGRATULATIONS 🏆",
+ custom:"A SPECIAL GREETING ✨"
+};
+
+const occasionMessages={
+ newyear:"May this New Year bring you happiness, success, good health and beautiful memories. Happy New Year 2027! ❤️",
+ birthday:"May your birthday be filled with laughter, love, wonderful surprises and dreams coming true. Happy Birthday! 🎂❤️",
+ anniversary:"Every moment together is a beautiful memory. May your bond grow stronger with every passing year. Happy Anniversary! ❤️",
+ love:"You make ordinary moments extraordinary. May our love continue to grow with every heartbeat. ❤️🌹",
+ friendship:"Life is better with a friend like you. Wishing you endless laughter, adventures and unforgettable memories! 🎉",
+ festival:"May this festival bring happiness, peace, prosperity and blessings to your family. Warm wishes! 🪔",
+ congratulations:"Your hard work and dedication have brought you this achievement. Keep shining and reaching higher! 🏆",
+ custom:"Wishing you happiness, success, peace and countless beautiful moments. This special day is yours! ✨"
+};
+
+function messageFor(type,name,occasion){
+ const occ=occasion||( $("occasion") ? $("occasion").value : "newyear");
+ let msg=occasionMessages[occ]||occasionMessages.custom;
+ if(occ==="festival" && $("festivalName")){
+  const festival=$("festivalName").value;
+  msg=msg.replace("this festival","this "+festival);
+ }
+ if(occ==="custom" && $("customOccasion") && $("customOccasion").value.trim()){
+  msg=msg.replace("This special day", "Your "+$("customOccasion").value.trim());
+ }
+ return msg.replaceAll("{name}",name||"you");
 }
 function render(){
  const type=relation(),name=$("receiver").value.trim()||"Someone Special";
  const sender=$("sender").value.trim()||"With love";
  const custom=$("customRelation").value.trim();
+ const occasion=$("occasion").value;
  $("customWrap").classList.toggle("hidden",type!=="custom");
- $("previewRelation").textContent=type==="custom"&&custom?custom.toUpperCase():relationNames[type];
+ $("festivalWrap").classList.toggle("hidden",occasion!=="festival");
+ $("occasionCustomWrap").classList.toggle("hidden",occasion!=="custom");
+ $("previewRelation").textContent=occasionNames[occasion]||occasionNames.custom;
  $("previewName").textContent=name+" ❤️";
  $("previewMessage").textContent=$("message").value.trim()||messageFor(type,name);
  $("previewFrom").textContent="With love, "+sender+" ❤️";
 }
 $("relation").addEventListener("change",()=>{
  $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("occasion").addEventListener("change",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("festivalName").addEventListener("change",()=>{
+ $("message").value=messageFor(relation(),$("receiver").value.trim());
+ render();
+});
+$("customOccasion").addEventListener("input",()=>{
  render();
 });
 ["receiver","sender","message","customRelation"].forEach(id=>$(id).addEventListener("input",render));
@@ -252,6 +329,9 @@ async function buildLink(){
  const data={
   to:name,from:sender,type:relation(),
   custom:$("customRelation").value.trim(),
+  occasion:$("occasion").value,
+  festival:$("festivalName").value,
+  customOccasion:$("customOccasion").value.trim(),
   message:$("message").value.trim()||messageFor(relation(),name),
   song:getVideoId($("songLink").value)||""
  };
@@ -288,7 +368,7 @@ $("whatsapp").addEventListener("click",async()=>{
  const link=await buildLink();
  if(!link)return;
  const name=$("receiver").value.trim();
- const text="A private New Year 2027 surprise for you, "+name+
+ const text="A private "+($("occasion").value==="festival"?$("festivalName").value:occasionNames[$("occasion").value])+" surprise for you, "+name+
   "! ❤️ Open this link: "+link+
   " Password will be sent separately.";
  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");

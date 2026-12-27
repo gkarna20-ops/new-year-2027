@@ -141,6 +141,105 @@ body.theme-brother .card, body.theme-olderbrother .card {
  margin-top:10px;
 }
 
+
+
+/* Occasion Animation Engine */
+.occasion-stage {
+ position:relative; overflow:hidden; min-height:155px;
+ margin:22px auto; padding:20px 12px;
+ border-radius:22px; border:1px solid #ffffff35;
+ background:linear-gradient(145deg,#ffffff15,#ffffff05);
+ display:flex; flex-direction:column; align-items:center;
+ justify-content:center; isolation:isolate;
+}
+.stage-icon {
+ font-size:clamp(58px,16vw,82px);
+ display:block; position:relative; z-index:2;
+ animation:stageFloat 2.8s ease-in-out infinite;
+ filter:drop-shadow(0 8px 18px #0007);
+}
+.stage-caption {
+ font:700 12px Arial; letter-spacing:3px;
+ margin-top:12px; color:#fff; position:relative; z-index:2;
+}
+.stage-orbit {
+ position:absolute; inset:12px; border:1px dashed #ffffff55;
+ border-radius:50%; animation:stageSpin 18s linear infinite;
+}
+.stage-spark {
+ position:absolute; font-size:22px;
+ animation:stageSpark 3s ease-in-out infinite alternate;
+}
+.stage-spark.one {left:12%;top:18%}
+.stage-spark.two {right:12%;top:22%;animation-delay:.8s}
+.stage-spark.three {left:22%;bottom:12%;animation-delay:1.3s}
+@keyframes stageFloat {
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-13px) scale(1.08)}
+}
+@keyframes stageSpin {to{transform:rotate(360deg)}}
+@keyframes stageSpark {
+ from{opacity:.35;transform:scale(.7) rotate(-15deg)}
+ to{opacity:1;transform:scale(1.25) rotate(15deg)}
+}
+body.occasion-birthday .occasion-stage {
+ background:radial-gradient(circle,#a83270,#4a174b);
+ border-color:#ff9bd5;
+}
+body.occasion-anniversary .occasion-stage,
+body.occasion-love .occasion-stage {
+ background:radial-gradient(circle,#a52b57,#45102f);
+ border-color:#ff91b8;
+}
+body.occasion-newyear .occasion-stage {
+ background:radial-gradient(circle,#8d6825,#25173d);
+ border-color:#ffdb7a;
+}
+body.occasion-friendship .occasion-stage {
+ background:radial-gradient(circle,#167b91,#14244c);
+ border-color:#75eaff;
+}
+body.occasion-festival .occasion-stage {
+ background:radial-gradient(circle,#a65c19,#542018);
+ border-color:#ffd078;
+}
+body.occasion-congratulations .occasion-stage {
+ background:radial-gradient(circle,#386b9c,#1c234b);
+ border-color:#a9d8ff;
+}
+body.occasion-custom .occasion-stage {
+ background:radial-gradient(circle,#7950a1,#29143f);
+}
+
+/* Independent occasion visual identities */
+body.occasion-birthday {
+ background:radial-gradient(ellipse at 50% 0%,#9b3c76,#32113d 58%,#100718);
+}
+body.occasion-anniversary,body.occasion-love {
+ background:radial-gradient(ellipse at 50% 0%,#9b294e,#360d29 58%,#10040d);
+}
+body.occasion-newyear {
+ background:radial-gradient(ellipse at 50% 0%,#73501b,#21152f 58%,#080611);
+}
+body.occasion-friendship {
+ background:radial-gradient(ellipse at 50% 0%,#146c88,#101b42 58%,#070b18);
+}
+body.occasion-festival {
+ background:radial-gradient(ellipse at 50% 0%,#9a5a16,#492018 58%,#120806);
+}
+body.occasion-congratulations {
+ background:radial-gradient(ellipse at 50% 0%,#315b83,#171d3e 58%,#070812);
+}
+body.occasion-custom {
+ background:radial-gradient(ellipse at 50% 0%,#68418c,#24113d 58%,#080510);
+}
+body.occasion-birthday .card {border-color:#ff91c9aa}
+body.occasion-anniversary .card,body.occasion-love .card {border-color:#ff718aaa}
+body.occasion-newyear .card {border-color:#ffd477aa}
+body.occasion-friendship .card {border-color:#56d8ffaa}
+body.occasion-festival .card {border-color:#ffb347aa}
+body.occasion-congratulations .card {border-color:#9bc8ffaa}
+
 </style>
 </head>
 <body>
@@ -161,6 +260,7 @@ body.theme-brother .card, body.theme-olderbrother .card {
  <div class="eyebrow">JUST FOR YOU</div>
  <h1>Hey, <span class="gold" id="introName">Beautiful</span> ❤️</h1>
  <p>Something special is waiting for you...</p>
+ <div class="occasion-stage" id="introStage"></div>
  <div class="envelope" id="envelope"></div>
  <button id="begin">✨ Tap to Begin</button>
  <p id="musicHint">Your surprise is waiting.</p>
@@ -171,6 +271,7 @@ body.theme-brother .card, body.theme-olderbrother .card {
  <div class="eyebrow">A LETTER FROM THE HEART</div>
  <h1>Made with <span class="gold">Love</span> ❤️</h1>
  <p>Every beautiful story deserves a beautiful moment.</p>
+ <div class="occasion-stage" id="surpriseStage"></div>
  <div id="musicPanel" class="hidden">
   <h2>🎵 Your Special Song</h2>
   <p>Play your special song while enjoying this surprise ❤️</p>
@@ -329,16 +430,125 @@ const surpriseScenes = {
  ]
 };
 
+const occasionScenes = {
+ birthday:[
+  ["🎂","Your Special Day","Today is all about you. May your life be filled with happiness, laughter and wonderful surprises!"],
+  ["🎈","Make a Wish","Close your eyes, make a beautiful wish and let every dream find its way to you."],
+  ["🎁","A Gift of Happiness","May this new chapter bring you love, success and memories worth keeping forever."]
+ ],
+ anniversary:[
+  ["💍","A Beautiful Journey","Every chapter together makes your story more precious. May your journey continue beautifully."],
+  ["🌹","A Thousand Memories","Every smile, every moment and every little memory makes your bond special."],
+  ["❤️","Forever and Always","May your love grow deeper and your happiness shine brighter with every passing year."]
+ ],
+ newyear:[
+  ["🎆","A Beautiful New Beginning","May the coming year bring happiness, peace, success and unforgettable memories."],
+  ["✨","New Dreams, New Hope","May every new day bring you closer to your dreams."],
+  ["🥂","Cheers to 2027","Wishing you a wonderful year filled with love, laughter and success."]
+ ],
+ love:[
+  ["🌹","A Little Love Note","You make the world feel more beautiful just by being in it."],
+  ["💗","You Are Special","Some feelings are too beautiful to be explained in words."],
+  ["❤️","From My Heart","May this love always bring smiles, warmth and beautiful memories."]
+ ],
+ friendship:[
+  ["😂","Friendship Unlocked","Unlimited jokes, crazy memories and a friendship that deserves its own legend!"],
+  ["🎉","Party Together","May life always give us reasons to laugh and celebrate."],
+  ["🤝","Forever Friends","Distance and time can never erase a true friendship."]
+ ],
+ festival:[
+  ["🪔","Festival of Happiness","May this festival bring light, joy, peace and prosperity to your home."],
+  ["🌼","Blessings and Smiles","May your family be surrounded by love, good health and blessings."],
+  ["✨","A Time to Celebrate","May the spirit of this festival stay in your heart throughout the year."]
+ ],
+ congratulations:[
+  ["🏆","You Did It!","Your effort, courage and dedication have brought you this achievement."],
+  ["🌟","Keep Shining","This is another step toward even bigger dreams and opportunities."],
+  ["🎉","Celebrate Your Success","Be proud of how far you have come. Your journey is inspiring!"]
+ ],
+ custom:[
+  ["✨","A Special Moment","Some moments deserve to be celebrated in a special way."],
+  ["💝","Made Just for You","May happiness and beautiful memories always find you."],
+  ["🌟","A New Chapter","May this occasion open the door to wonderful possibilities."]
+ ]
+};
+
+
+function renderOccasionStage(occasion) {
+ const scenes = {
+  birthday: ["🎂","🎈","🎁","✨","MAKE A WISH"],
+  anniversary: ["💍","🌹","❤️","💕","A BEAUTIFUL JOURNEY"],
+  love: ["❤️","🌹","💗","💋","MADE WITH LOVE"],
+  newyear: ["🎆","✨","🥂","🎇","A NEW BEGINNING"],
+  friendship: ["🎉","😂","🤝","🥳","FRIENDSHIP FOREVER"],
+  festival: ["🪔","🌼","✨","🙏","FESTIVAL OF LIGHTS"],
+  congratulations: ["🏆","🌟","🎉","🥇","YOU DID IT"],
+  custom: ["💝","✨","🎁","🌟","A SPECIAL MOMENT"]
+ };
+
+ const scene = scenes[occasion] || scenes.custom;
+
+ ["introStage","surpriseStage"].forEach(id => {
+  const stage = $(id);
+  if (!stage) return;
+
+  stage.className = "occasion-stage stage-" + occasion;
+  stage.replaceChildren();
+
+  const orbit = document.createElement("div");
+  orbit.className = "stage-orbit";
+  stage.appendChild(orbit);
+
+  const icon = document.createElement("span");
+  icon.className = "stage-icon";
+  icon.textContent = scene[0];
+  stage.appendChild(icon);
+
+  scene.slice(1,4).forEach((emoji,index) => {
+   const spark = document.createElement("span");
+   spark.className = "stage-spark " + ["one","two","three"][index];
+   spark.textContent = emoji;
+   stage.appendChild(spark);
+  });
+
+  const caption = document.createElement("div");
+  caption.className = "stage-caption";
+  caption.textContent = scene[4];
+  stage.appendChild(caption);
+ });
+}
+
 function applyRelationshipTheme() {
  const type = themeNames.includes(wishData.type) ? wishData.type : "custom";
- document.body.classList.add("theme-" + type);
+ const occasion = ["newyear","birthday","anniversary","love","friendship","festival","congratulations","custom"].includes(wishData.occasion) ? wishData.occasion : "newyear";
+ document.body.classList.add("theme-" + type, "occasion-" + occasion);
+ document.title = (wishData.festival || occasion).toString().toUpperCase() + " • A Special Surprise";
+ renderOccasionStage(occasion);
  const labels = {
   wife:"MY LOVE ❤️", girlfriend:"MY SPECIAL PERSON 💗",
   friend:"BEST FRIEND FOREVER 🎉", mummy:"MY DEAREST MUMMY 🌷",
   brother:"BROTHER MODE ⚡", olderbrother:"RESPECT TO MY BIG BROTHER 🛡️",
   custom:(wishData.custom || "A SPECIAL WISH").toUpperCase()
  };
- $("relation").textContent = labels[type];
+ $("relation").textContent = labels[type] + " • " + (occasion==="festival" ? (wishData.festival||"FESTIVAL") : occasion.toUpperCase());
+ const occasionHeadings={
+  newyear:"A NEW YEAR SURPRISE 🎆",
+  birthday:"A BIRTHDAY SURPRISE 🎂",
+  anniversary:"A LOVE STORY 💍",
+  love:"A MESSAGE FROM THE HEART ❤️",
+  friendship:"FRIENDSHIP FOREVER 🎉",
+  festival:"FESTIVAL GREETINGS 🪔",
+  congratulations:"A CELEBRATION OF SUCCESS 🏆",
+  custom:(wishData.customOccasion||"A SPECIAL OCCASION").toUpperCase()
+ };
+ $("intro").querySelector(".eyebrow").textContent=occasionHeadings[occasion];
+ $("surprise").querySelector(".eyebrow").textContent=occasionHeadings[occasion];
+ $("surprise").querySelector("h1").innerHTML=occasion==="birthday" ? 'Made for <span class="gold">Your Day</span> 🎂' :
+  occasion==="anniversary" || occasion==="love" ? 'Made with <span class="gold">Love</span> ❤️' :
+  occasion==="festival" ? 'Festival <span class="gold">Blessings</span> 🪔' :
+  occasion==="congratulations" ? 'Celebrate <span class="gold">Your Success</span> 🏆' :
+  occasion==="friendship" ? 'Made for <span class="gold">Friendship</span> 🎉' :
+  'A <span class="gold">Special</span> Moment ✨';
  if ($("musicNote")) $("musicNote").textContent = wishData.song ?
   "🎵 Your special song is ready." : "💫 A special moment made just for you.";
 }
@@ -385,7 +595,8 @@ function speakMessage() {
 
 function showNextSurprise() {
  const type = themeNames.includes(wishData.type) ? wishData.type : "custom";
- const scenes = surpriseScenes[type] || surpriseScenes.custom;
+ const occasion = ["newyear","birthday","anniversary","love","friendship","festival","congratulations","custom"].includes(wishData.occasion) ? wishData.occasion : "newyear";
+ const scenes = occasionScenes[occasion] || surpriseScenes[type] || surpriseScenes.custom;
 
  if(surpriseIndex < scenes.length) {
   const scene = scenes[surpriseIndex];
@@ -402,10 +613,37 @@ function showNextSurprise() {
   emojiRain();
   fireworks();
  } else {
+  const occasion = wishData.occasion || "newyear";
+  const endings = {
+   newyear:"May your year be filled with love, laughter, good health and beautiful memories.",
+   birthday:"May your new age bring happiness, good health, success and dreams come true.",
+   anniversary:"May your bond grow stronger and your journey together remain beautiful.",
+   love:"May your heart always be surrounded by love, warmth and happiness.",
+   friendship:"May our friendship stay strong and our memories keep growing.",
+   festival:"May this festival bring peace, prosperity and happiness to your family.",
+   congratulations:"May this achievement be the beginning of many more successes.",
+   custom:"May this special occasion bring you happiness and beautiful memories."
+  };
   $("finalText").textContent =
-   "Dear " + (wishData.to || "special person") +
-   ", may your 2027 be filled with love, laughter, good health and beautiful memories. " +
+   "Dear " + (wishData.to || "special person") + ", " +
+   (endings[occasion]||endings.custom) + " " +
    "With love, " + (wishData.from || "Someone special") + " ❤️";
+  $("finalSurprise").querySelector(".gold").textContent =
+   occasion==="birthday" ? "Make a Wish..." :
+   occasion==="anniversary" ? "Forever Together..." :
+   occasion==="congratulations" ? "Keep Shining..." :
+   occasion==="festival" ? "Warm Blessings..." : "One Last Thing...";
+  $("finalSurprise").querySelector("h2:last-child").textContent =
+   occasion==="birthday" ? "🎂 Happy Birthday ❤️" :
+   occasion==="anniversary" ? "💍 Happy Anniversary ❤️" :
+   occasion==="festival" ? "🪔 Happy " + (wishData.festival||"Festival") + " ❤️" :
+   occasion==="congratulations" ? "🏆 Congratulations ❤️" :
+   occasion==="friendship" ? "🎉 Best Friends Forever ❤️" :
+   occasion==="love" ? "❤️ With Love ❤️" :
+   occasion==="custom" ? "✨ " + (wishData.customOccasion||"Best Wishes") + " ✨" :
+   "🎆 Happy New Year 2027 ❤️";
+  $("letter").querySelector(".ending").textContent =
+   $("finalSurprise").querySelector("h2:last-child").textContent;
   $("finalSurprise").classList.remove("hidden");
   $("nextSurprise").classList.add("hidden");
   emojiRain();
