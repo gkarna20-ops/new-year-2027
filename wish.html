@@ -253,7 +253,15 @@ $("unlock").onclick=async()=>{
   $("intro").classList.remove("hidden");
   $("error").textContent="";
  }catch(e){
-  $("error").textContent="Wrong password or invalid wish link. Try again.";
+  const p = new URLSearchParams(location.hash.slice(1));
+  $("error").textContent =
+   "DEBUG: " + e.name + " | " + e.message +
+   " | Hash: " + location.hash.length +
+   " | Version: " + p.get("v") +
+   " | Salt: " + (p.get("s") || "").length +
+   " | IV: " + (p.get("i") || "").length +
+   " | Data: " + (p.get("d") || "").length;
+  console.error("WISH DECRYPT ERROR:", e);
  }finally{$("unlock").disabled=false}
 };
 
