@@ -124,6 +124,23 @@ body.theme-brother .card, body.theme-olderbrother .card {
 }
 #musicNote {font-size:13px;color:#eac9ef}
 
+
+#musicPanel {
+ margin:20px 0;
+ padding:15px;
+ border:1px solid #d99bdc;
+ border-radius:16px;
+ background:rgba(255,255,255,.06);
+}
+#musicPanel h2 {color:#ffd477}
+#song {
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:12px;
+ margin-top:10px;
+}
+
 </style>
 </head>
 <body>
@@ -154,6 +171,12 @@ body.theme-brother .card, body.theme-olderbrother .card {
  <div class="eyebrow">A LETTER FROM THE HEART</div>
  <h1>Made with <span class="gold">Love</span> ❤️</h1>
  <p>Every beautiful story deserves a beautiful moment.</p>
+ <div id="musicPanel" class="hidden">
+  <h2>🎵 Your Special Song</h2>
+  <p>Play your special song while enjoying this surprise ❤️</p>
+  <iframe id="song" title="Your special song"
+   allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+ </div>
  <button id="openLetter">💌 Open Your Letter</button>
 
  <div id="letter">
@@ -181,8 +204,6 @@ body.theme-brother .card, body.theme-olderbrother .card {
    <p id="finalText"></p>
    <h2>❤️ Happy New Year 2027 ❤️</h2>
   </div>
-  <iframe id="song" hidden title="Your special song"
-   allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   <div class="ending">❤️ Happy New Year 2027 ❤️</div>
  </div>
 </section>
@@ -254,15 +275,9 @@ $("unlock").onclick=async()=>{
   $("intro").classList.remove("hidden");
   $("error").textContent="";
  }catch(e){
-  const p = new URLSearchParams(location.hash.slice(1));
+  console.error("WISH UNLOCK ERROR:", e);
   $("error").textContent =
-   "DEBUG: " + e.name + " | " + e.message +
-   " | Hash: " + location.hash.length +
-   " | Version: " + p.get("v") +
-   " | Salt: " + (p.get("s") || "").length +
-   " | IV: " + (p.get("i") || "").length +
-   " | Data: " + (p.get("d") || "").length;
-  console.error("WISH DECRYPT ERROR:", e);
+   "Could not open this wish. Please check the password and link.";
  }finally{$("unlock").disabled=false}
 };
 
@@ -404,7 +419,8 @@ $("begin").onclick=()=>{
  $("envelope").classList.add("open");
  if(wishData.song && /^[\w-]{11}$/.test(wishData.song)){
   $("song").src="https://www.youtube-nocookie.com/embed/"+
-   wishData.song+"?autoplay=1&playsinline=1&rel=0";
+   wishData.song+"?autoplay=1&controls=1&playsinline=1&rel=0";
+  $("musicPanel").classList.remove("hidden");
  }
  emojiRain();
  setTimeout(()=>{
