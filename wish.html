@@ -4,59 +4,138 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100817">
-<title>Private New Year Wish</title>
+<title>A Special Surprise ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at top,#51245c,#100817 65%);color:white;font-family:Georgia,serif}
-main{width:min(560px,100%);text-align:center}
-.card{padding:28px 22px;border:1px solid #d9a6ff55;border-radius:24px;background:#ffffff0d;box-shadow:0 15px 45px #0008}
-.eyebrow{font:700 12px Arial;letter-spacing:4px;color:#ffd477}
-h1{font-size:clamp(35px,9vw,58px);margin:20px 0}
-h1 span{color:#ffd477}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;color:white;
+ font-family:Georgia,serif;text-align:center;
+ background:radial-gradient(ellipse at 50% 0%,#51245c,#160b25 55%,#07040c);
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;color:#9ccaff;text-shadow:0 0 15px #5b8cff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+main{position:relative;z-index:1;width:min(550px,100%);margin:auto;padding:35px 17px 60px}
+.card{
+ padding:30px 20px;margin:15px 0;border:1px solid #d9a6ff55;
+ border-radius:25px;background:#ffffff0b;
+ box-shadow:0 15px 55px #0008;backdrop-filter:blur(12px)
+}
+.gold{color:#ffd477}
+.eyebrow{font:700 11px Arial;letter-spacing:5px;color:#ffd477}
+h1{font-size:clamp(36px,9vw,55px);margin:20px 0}
 p{color:#e8d8ed;line-height:1.8}
-input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff44;background:#160e20;color:white;font-size:18px;margin:12px 0}
-button{padding:14px 25px;border:0;border-radius:30px;background:linear-gradient(100deg,#b51e78,#762bb1,#d28b2c);color:white;font-size:16px;font-weight:bold}
-#wish{display:none;margin-top:25px;padding:24px;background:#51204c55;border-radius:18px}
-#message{white-space:pre-wrap;font-size:20px;line-height:1.8}
-#song{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:18px}
-.error{color:#ff9da9}
+input{
+ width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff44;
+ background:#160e20;color:white;font-size:18px;margin:12px 0
+}
+button{
+ border:0;border-radius:30px;padding:15px 25px;
+ background:linear-gradient(100deg,#b51e78,#762bb1,#d28b2c);
+ color:white;font-size:16px;font-weight:bold;margin:8px;
+ box-shadow:0 5px 25px #b52b8a55;cursor:pointer
+}
+button:disabled{opacity:.6}
+.hidden{display:none!important}
+#error{color:#ff9da9}
+#intro{min-height:60vh;display:flex;flex-direction:column;justify-content:center}
+.envelope{
+ width:190px;height:130px;margin:35px auto;position:relative;
+ background:linear-gradient(140deg,#a94a91,#4d1d60);
+ border-radius:8px;box-shadow:0 0 40px #d65cff66;
+ cursor:pointer;transition:transform 1s
+}
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;width:0;height:0;
+ border-left:95px solid transparent;border-right:95px solid transparent;
+ border-top:75px solid #d98acb;transform-origin:top;
+ transition:transform 1s;z-index:3
+}
+.envelope:after{
+ content:"♥";position:absolute;inset:35px 0 auto;
+ font-size:42px;color:#ffd477;text-shadow:0 0 20px #ffbd56;z-index:2
+}
+.envelope.open{transform:translateY(20px) scale(1.05)}
+.envelope.open:before{transform:rotateX(180deg)}
+#letter{
+ display:none;margin-top:25px;padding:28px 19px;
+ border:1px solid #ffd47766;border-radius:18px;
+ background:linear-gradient(145deg,#281431,#160d21);
+ box-shadow:0 0 35px #b94dba33;
+}
+#letter.show{display:block;animation:letterIn 1.3s both}
+@keyframes letterIn{from{opacity:0;transform:translateY(35px) scale(.94)}to{opacity:1;transform:none}}
+#receiver{font-size:clamp(32px,8vw,48px);color:#ffe3a5;margin:20px 0;text-shadow:0 0 20px #ffbb55}
+#message{font-size:20px;line-height:1.9;white-space:pre-wrap;min-height:130px}
+#sender{color:#ffd477;font-style:italic;margin-top:25px}
+#song{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;margin-top:20px}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:5}
+.burst{position:absolute;font-size:25px;animation:burst 2.5s ease-out forwards}
+@keyframes burst{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(2) rotate(90deg)}}
+.ending{font-size:20px;color:#ffd477;margin-top:25px}
 </style>
 </head>
 <body>
+<div id="stars"></div>
+<div id="fireworks"></div>
+
 <main>
-<div class="card">
-<div class="eyebrow">A PRIVATE SURPRISE • 2027</div>
-<h1>Happy New <span>Year</span> ✨</h1>
-<div id="locked">
-<p>This personal wish is encrypted.<br>Enter the password to unlock your surprise.</p>
-<input id="password" type="password" placeholder="Enter wish password" autocomplete="off">
-<button id="unlock">🔐 Unlock My Wish</button>
-<p id="error" class="error"></p>
-</div>
-<div id="wish">
-<div class="eyebrow" id="relation">A SPECIAL WISH FOR YOU</div>
-<h1 id="name"></h1>
-<div id="message"></div>
-<p id="sender"></p>
-<iframe id="song" hidden title="New Year music" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-<p>❤️ Happy New Year 2027 ❤️</p>
-</div>
-</div>
+<section class="card" id="lock">
+ <div class="eyebrow">A SECRET SURPRISE • 2027</div>
+ <h1>Someone has a <span class="gold">Surprise</span> for you ❤️</h1>
+ <p>A little surprise has been prepared with love.<br>Enter your secret password to continue.</p>
+ <input id="password" type="password" placeholder="Enter secret password" autocomplete="off">
+ <button id="unlock">🔐 Unlock Surprise</button>
+ <p id="error"></p>
+</section>
+
+<section class="card hidden" id="intro">
+ <div class="eyebrow">JUST FOR YOU</div>
+ <h1>Hey, <span class="gold" id="introName">Beautiful</span> ❤️</h1>
+ <p>Something special is waiting for you...</p>
+ <div class="envelope" id="envelope"></div>
+ <button id="begin">✨ Tap to Begin</button>
+ <p id="musicHint">Your surprise is waiting.</p>
+</section>
+
+<section class="card hidden" id="surprise">
+ <div class="eyebrow">A LETTER FROM THE HEART</div>
+ <h1>Made with <span class="gold">Love</span> ❤️</h1>
+ <p>Every beautiful story deserves a beautiful moment.</p>
+ <button id="openLetter">💌 Open Your Letter</button>
+
+ <div id="letter">
+  <div class="eyebrow" id="relation"></div>
+  <h1 id="receiver"></h1>
+  <div id="message"></div>
+  <p id="sender"></p>
+  <iframe id="song" hidden title="Your special song"
+   allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <div class="ending">❤️ Happy New Year 2027 ❤️</div>
+ </div>
+</section>
+<footer style="color:#a997ae;font:12px Arial;padding:20px">
+Made with love • A special memory for 2027
+</footer>
 </main>
+
 <script>
 const $=id=>document.getElementById(id);
+let wishData=null;
+
 function fromB64(value){
  value=value.replace(/-/g,"+").replace(/_/g,"/");
  while(value.length%4)value+="=";
  return Uint8Array.from(atob(value),c=>c.charCodeAt(0));
 }
+
 async function decryptWish(password){
  const params=new URLSearchParams(location.hash.slice(1));
- if(params.get("v")!=="1")throw Error("This wish link is invalid.");
+ if(params.get("v")!=="1")throw Error("Invalid link");
  const salt=fromB64(params.get("s")||"");
  const iv=fromB64(params.get("i")||"");
  const data=fromB64(params.get("d")||"");
- if(salt.length!==16||iv.length!==12||data.length<17)throw Error("This wish link is incomplete.");
+ if(salt.length!==16||iv.length!==12||data.length<17)throw Error("Invalid data");
  const material=await crypto.subtle.importKey(
   "raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]
  );
@@ -67,29 +146,87 @@ async function decryptWish(password){
  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
  return JSON.parse(new TextDecoder().decode(plain));
 }
-$("unlock").addEventListener("click",async()=>{
+
+function stars(){
+ for(let i=0;i<45;i++){
+  const s=document.createElement("span");
+  s.className="star";s.textContent="✦";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.fontSize=(8+Math.random()*13)+"px";
+  s.style.animationDelay=Math.random()*3+"s";
+  $("stars").appendChild(s);
+ }
+}
+
+function fireworks(){
+ for(let i=0;i<35;i++){
+  const s=document.createElement("span");
+  s.className="burst";
+  s.textContent=["❤️","✨","✦","💖","🎆"][Math.floor(Math.random()*5)];
+  s.style.left=Math.random()*100+"%";
+  s.style.top=(25+Math.random()*55)+"%";
+  $("fireworks").appendChild(s);
+  setTimeout(()=>s.remove(),2600);
+ }
+}
+
+$("unlock").onclick=async()=>{
  $("unlock").disabled=true;
  $("error").textContent="Checking password...";
  try{
-  const data=await decryptWish($("password").value);
-  $("name").textContent=(data.to||"Someone Special")+" ❤️";
-  $("relation").textContent=(data.custom||data.type||"A SPECIAL WISH").toUpperCase();
-  $("message").textContent=data.message||"Happy New Year 2027!";
-  $("sender").textContent="With love, "+(data.from||"Someone special")+" ❤️";
-  if(data.song&&/^[\w-]{11}$/.test(data.song)){
-   $("song").src="https://www.youtube-nocookie.com/embed/"+data.song+"?playsinline=1&rel=0";
-   $("song").hidden=false;
-  }
-  $("locked").style.display="none";
-  $("wish").style.display="block";
+  wishData=await decryptWish($("password").value);
+  $("introName").textContent=wishData.to||"Beautiful";
+  $("lock").classList.add("hidden");
+  $("intro").classList.remove("hidden");
+  $("error").textContent="";
  }catch(e){
-  $("error").textContent="Wrong password or invalid wish link. Please try again.";
+  $("error").textContent="Wrong password or invalid wish link. Try again.";
  }finally{$("unlock").disabled=false}
-});
+};
+
 $("password").addEventListener("keydown",e=>{
  if(e.key==="Enter")$("unlock").click();
 });
-if(!location.hash) $("error").textContent="No encrypted wish data found in this link.";
+
+$("begin").onclick=()=>{
+ $("begin").disabled=true;
+ $("musicHint").textContent="Your special moment is beginning...";
+ $("envelope").classList.add("open");
+
+ if(wishData.song&&/^[\w-]{11}$/.test(wishData.song)){
+  $("song").src="https://www.youtube-nocookie.com/embed/"+wishData.song+"?autoplay=1&playsinline=1&rel=0";
+ }
+ setTimeout(()=>{
+  $("intro").classList.add("hidden");
+  $("surprise").classList.remove("hidden");
+  fireworks();
+ },1800);
+};
+
+$("openLetter").onclick=()=>{
+ $("openLetter").classList.add("hidden");
+ $("letter").classList.add("show");
+
+ $("relation").textContent=(wishData.custom||wishData.type||"A SPECIAL WISH").toUpperCase();
+ $("receiver").textContent=(wishData.to||"Someone Special")+" ❤️";
+ $("sender").textContent="With love, "+(wishData.from||"Someone special")+" ❤️";
+
+ const message=wishData.message||"Happy New Year 2027!";
+ $("message").textContent="";
+ let i=0;
+ const timer=setInterval(()=>{
+  $("message").textContent+=message.charAt(i);
+  i++;
+  if(i>=message.length)clearInterval(timer);
+ },45);
+
+ fireworks();
+ setTimeout(fireworks,900);
+};
+
+stars();
+if(!location.hash)$("error").textContent="No encrypted wish data found.";
 </script>
 </body>
 </html>
